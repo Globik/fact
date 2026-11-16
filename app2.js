@@ -63,7 +63,8 @@ async function ibot(){
 		console.log(e);
 		}
 }
-//ibot();
+//ibot();CREATE USER 'roulet'@'localhost' IDENTIFIED BY 'roulet';
+
 const pool = mariadb.createPool({ 
   //  host: process.env.DB_HOST, 
     user: process.env.DB_USER, 
