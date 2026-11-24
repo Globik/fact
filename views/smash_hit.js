@@ -1,0 +1,51 @@
+const smash_hit=function(n){
+	return `
+	<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>${n.gamename?n.gamename + '- Procedural Viewer - With Crystals':'Game'}</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta itemprop="description" content="${n.gamename?n.gamename:'Game'}">
+   <link rel="icon" href="/favicon.ico">
+   <script src="/js/globalik.js"></script>
+		<!-- <link href="/css/login.css" rel="stylesheet"> -->
+		<link href="/css/loader.css" rel="stylesheet">
+	${n.css?set_css(n.css):''}
+</head>
+<body>
+<div id="info">Initializing...</div>
+<canvas class="bt" id="glcanvas"></canvas>
+<button class="bt" id="toggleTexBtn">Toggle Texture Mode</button>
+<button class="bt" id="resetBtn">Reset Camera & Regenerate</button>
+<br><button id="btnStart" onclick="dostart(this);">start</button>
+<!--
+<br>&nbsp;<input id="fuck2" type="range" min="0.0" step="0.01" value="0.01" max="10.00" oninput="fu(this);">
+f2<input id="fuck" type="range" min="0.0" step="1.0" value="1.0" max="20.00" oninput="fu(this);">
+<input id="fuck3" type="range" min="0.0" step="0.01" value="0.01" max="1.00" oninput="fu(this);"> 
+<input id="fuck4" type="range" min="0.0" step="0.01" value="0.01" max="1.00" oninput="fu(this);"> -->
+${n.scripts?set_scripts(n.scripts):''}</body</html>`;
+}
+module.exports={smash_hit}
+function set_scripts(arr){
+	   let s = '';
+	   if(Array.isArray(arr)){
+		   if(arr.length > 0){
+			   arr.forEach(function(el,i){
+				   s+=`<script src="/games/smash_hit/${el}"></script>`;
+			   });
+		   }
+	   }
+	   return s;
+   }
+   function set_css(arr){
+	   let s = '';
+	   if(Array.isArray(arr)){
+		   if(arr.length > 0){
+			   arr.forEach(function(el,i){
+				   s+=`<link href="/games/smash_hit/${el}" rel="stylesheet">`;
+			   });
+		   }
+	   }
+	   return s;
+   }
