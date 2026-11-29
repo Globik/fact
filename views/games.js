@@ -16,23 +16,16 @@ const {ya_script,ya_adv}=require('./ya_adv.js');
     <meta itemprop="description" content="Запускай прямые трансляции и собирай свою аудиторию! Бесплатный стриминг в высоком качестве для игр, творчества и общения. Начни эфир прямо сейчас.">
    <meta name="description" content="Запускай прямые трансляции и собирай свою аудиторию! Бесплатный стриминг в высоком качестве для игр, творчества и общения. Начни эфир прямо сейчас."/>
    <link rel="icon" href="/favicon.ico">
-   <script src="/js/globalik.js"></script>
+   
    <link href="/css/main22.css" rel="stylesheet">
    <link href="/css/nav.css" rel="stylesheet">  
    <link href="/css/parade.css" rel="stylesheet">
 		<link href="/css/login.css" rel="stylesheet">
 		<link href="/css/myfooter.css" rel="stylesheet">
 		<link href="/css/loader.css" rel="stylesheet">
-		${ya_metric()} ${ya_adv()}
-<!--	
-	<script src="https://cdn.jsdelivr.net/npm/aframe@1.4.2/dist/aframe-master.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/ar.js@3.4.3/aframe/build/aframe-ar.js"></script> -->
-    <style>
-        
-        /* Скрываем предупреждение о камере, оставляем только видео */
-        .arjs-loader { display: none; }
-    </style>
-		
+		${ya_metric()}
+		 ${ya_adv()}
+		<script src="/js/globalik.js"></script>
 		</head><body>
 		<div class="mymain">
 		${ya_noscript()}
@@ -47,15 +40,19 @@ const {ya_script,ya_adv}=require('./ya_adv.js');
 		</p>
 		<p>Легендарная Smash Hit теперь в браузере! Металлические шары, хрупкое стекло, сложные уровни. Стримь своё прохождение и собирай зрителей. Начни играть бесплатно!</p>
 		
-		<!-- <p><a href="/ar">ar</a></p> -->
+		
 		</section>
+		${login(n)}
+		<script src="/js/login4.js"></script>
 		</main>
+		
 		${footer(n)}
 		</div>
-		${login(n)}
 		
-		<script src="/js/login4.js"></script>
+		
 		${ya_script()}
-		</body></html>`;
+		</body>
+		
+		</html>`;
 	}
 	module.exports = { games }

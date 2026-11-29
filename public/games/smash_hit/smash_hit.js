@@ -1183,16 +1183,19 @@ canvas.addEventListener('wheel', e => {
 document.getElementById('toggleTexBtn').onclick = () => {
     USE_TEXTURE = !USE_TEXTURE;
 };
-
+let spee=6;
 document.getElementById('resetBtn').onclick = () => {
     camPos = [0, 1, 8];
     camYaw = 0;
     camPitch = 0;
-    startTime = performance.now();
+    //startTime = performance.now();
     levelFinished = false;
     generateFullLevel();
     spawnDebugCrystals(); // Respawn after regen
-    if(!animationId)animationId=requestAnimationFrame(loop);
+   // if(!animationId)
+  // animationId=
+  spee=9;
+   requestAnimationFrame(loop);
    
 };
 
@@ -1250,7 +1253,8 @@ function finishInit() {
     document.getElementById('info').innerText = `Ready! Level: ${currentLevelLength.toFixed(1)}. Crystals: ${glassObjects.length}.`;
     
     // Start Render Loop
-   animationId = requestAnimationFrame(loop);
+  animationId = requestAnimationFrame(loop);
+  
   // render();
 }
   const camrad=0.5;
@@ -1273,15 +1277,14 @@ function finishInit() {
     const fx = Math.sin(camYaw);
     const fz = Math.cos(camYaw);
 function loop(time) {
-	//time*=0.001;
-	//time*=1000.0;
+	
     if (lastTime===null){
+		console.log("return last time")
 		lastTime=time;
 		if(animationId)animationId=requestAnimationFrame(loop);
 		return;
 	} 
-   // const elapsedSeconds =  (time - startTime) / 10000*10;
-    //then=time;
+   
  
      let frameTime=(time-lastTime)/1000;
      lastTime=time;
@@ -1293,109 +1296,10 @@ function loop(time) {
 		 accum -=FIXED_STEP;
 	 }
 	 const alp=accum/FIXED_STEP;
-    //  console.log('cam ',camPos[2])
+    
     render(alp,time/1000);
- /*
-  if(isMoving || abba){
-        camPos[0] += fx*elapsedSeconds;
-        camPos[2] += fz*elapsedSeconds;
-	}
-	//else if(isMoving || saka){
-	  //   camPos[0] -= fx * speed;
-      //   camPos[2] -= fz * speed;
-		
-	//}
-   
-   if(camPos[2] >= 116.0){
-	   console.log('stoping');
-	   if(animationId) {
-		   cancelAnimationFrame(animationId);
-		   animationId=null;
-	  }
-   }
-    if (!levelFinished && (elapsedSeconds > MAX_LEVEL_TIME || camPos[2] > currentLevelLength - 5)) {
-        document.getElementById('info').innerText = "LEVEL COMPLETE! Press Reset.";
-        // levelFinished = true; // Optional stop
-    }
- */
  
- /*
-    gl.clearColor(FOG_MIDDLE[0], FOG_MIDDLE[1], FOG_MIDDLE[2], FOG_MIDDLE[3]);
-    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-
-    gl.enable(gl.DEPTH_TEST);
-    gl.depthFunc(gl.LEQUAL);
-    gl.disable(gl.CULL_FACE); // Draw both sides for debugging/simplicity
-    gl.disable(gl.BLEND);     // Opaque pass only
-
-    if (activeRooms.length > 0) {
-        const targetX = camPos[0] + Math.sin(camYaw) * Math.cos(camPitch);
-        const targetY = camPos[1] + Math.sin(camPitch);
-        const targetZ = camPos[2] + Math.cos(camYaw) * Math.cos(camPitch);
-
-        const viewMatrix = lookAt(camPos, [targetX, targetY, targetZ], [0, 1, 0]);
-        const projMatrix = perspective(Math.PI / 3, canvas.width / canvas.height, 0.1, 500.0);
-
-        // --- PASS 1: DRAW ROOMS ---
-        gl.useProgram(program);
-        gl.uniformMatrix4fv(locUniformProjection, false, projMatrix);
-       // gl.uniform1f(locUniformFogStart, 10.0);
-       // gl.uniform1f(locUniformFogEnd, 15.0);
-        gl.uniform4fv(locUniformLowerFog, new Float32Array(FOG_LOWER));
-        gl.uniform4fv(locUniformMiddleFog, new Float32Array(FOG_MIDDLE));
-        gl.uniform4fv(locUniformUpperFog, new Float32Array(FOG_UPPER));
-        
-        if (globalTexture) {
-            gl.activeTexture(gl.TEXTURE0);
-            gl.bindTexture(gl.TEXTURE_2D, globalTexture);
-            gl.uniform1i(locUniformTex, 0);
-        }
-        gl.uniform1i(locUniformUseTexture, USE_TEXTURE ? 1 : 0);
-
-        for (const room of activeRooms) {
-            if (!room.geometry.gpuBuffers) {
-                room.geometry.gpuBuffers = uploadGeometryToGPU(room.geometry);
-            }
-            const bufs = room.geometry.gpuBuffers;
-            const shift = room.geometry.meta.zShift || 0;
-            const finalZOffset = room.zOffset + shift;
-
-            const modelMatrix = createTranslationZ(finalZOffset);
-            const modelViewMatrix = multiplyMatrices(viewMatrix, modelMatrix);
-
-            gl.bindVertexArray(bufs.vao);
-            gl.uniformMatrix4fv(locUniformModelView, false, modelViewMatrix);
-            gl.drawElements(gl.TRIANGLES, bufs.idxCount, bufs.idxType, 0);
-        }
-        gl.bindVertexArray(null);
-
-        // --- PASS 2: DRAW CRYSTALS ---
-        if (crystalVAO && glassObjects.length > 0) {
-            gl.useProgram(crystalProgram);
-            gl.uniformMatrix4fv(crystalLoc.projection, false, projMatrix);
-            
-            const fogRGB = new Float32Array([FOG_MIDDLE[0], FOG_MIDDLE[1], FOG_MIDDLE[2]]);
-            gl.uniform3fv(crystalLoc.fogColor, fogRGB);
-            gl.uniform1f(crystalLoc.fogClearDist, 10.);//10.
-            gl.uniform1f(crystalLoc.fogDensity, .28);//.05 .48
-          //  gl.uniform1f(crystalLoc.fogfuck, Number(fuck3.value));
-
-            gl.bindVertexArray(crystalVAO);
-
-            for (const obj of glassObjects) {
-                if (!obj.alive) continue;
-                
-                const modelMatrix = composeTRS(obj.pos, obj.rotationY, obj.scale);
-                const modelViewMatrix = multiplyMatrices(viewMatrix, modelMatrix);
-                
-                gl.uniformMatrix4fv(crystalLoc.modelView, false, modelViewMatrix);
-                gl.drawElements(gl.TRIANGLES, crystalIndexCount, gl.UNSIGNED_SHORT, 0);
-            }
-            gl.bindVertexArray(null);
-        }
-    }
-
-  */
+ 
   if(animationId)animationId=requestAnimationFrame(loop);
 }
 	function render(alp, timeSeconds){
@@ -1485,7 +1389,7 @@ function loop(time) {
 
 		
 	}
-	let spee=6;
+	
 	function updatePhysics(dt){
 		
 		let bu=116.0;
@@ -1518,7 +1422,7 @@ function loop(time) {
 	//}
 	camera.distance=nextdistance;
 	*/
-	if(isMoving){
+	//if(isMoving){
 	prevcampos[0]=camPos[0];
 	prevcampos[2]=camPos[2];
 	camPos[0]+=fx*spee*dt;
@@ -1534,11 +1438,13 @@ function loop(time) {
 			//onobsthit();
 			isMoving=false;
 			spee=0;
-			alert("yes")
+			cancelAnimationFrame(animationId);
+			animationId=null;
+			//alert("yes")
 			//break;
 		}
 	//console.log('z ',prevcampos[2])//114.59
-}
+//}
  
 	}
 	
@@ -1549,8 +1455,13 @@ window.addEventListener('load',binit);
 function dostart(){
 	
 	console.log('anim ',animationId)
-	isMoving=!isMoving;
-		if(!animationId)animationId = requestAnimationFrame(loop);
+	//isMoving=!isMoving;
+		if(!animationId){
+			animationId = requestAnimationFrame(loop);
+		}else{
+			cancelAnimationFrame(animationId);
+			animationId=null;
+		}
 		
 	//}
 }

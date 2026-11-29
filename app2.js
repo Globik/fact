@@ -1760,6 +1760,7 @@ function broadcast_admin(obj){
 	try{
 	//	console.log('from ', obj.from,obj.txt);
 	if(obj.message)	{
+		console.log("suka ",obj);
 		await pool.query('insert into chat_messages(message,fromi) values(?,?)', [ obj.message, obj.fromi ]);
 		await sendmessage({ format: 'html', txt: '<b>' + obj.fromi + ':</b> ' + obj.message});
 	}	
