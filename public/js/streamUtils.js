@@ -168,6 +168,8 @@ function insertMessage(obj){
 				
 				let div = document.createElement("div");
 				div.className = "msg-cont";
+				//console.log(obj);
+				obj.froma=obj.fromi;
 				div.innerHTML =  get_string_chat(obj);
 				console.log(div.innerHTML);
 				chatbox.appendChild(div);

@@ -32,7 +32,7 @@ const obid = function () {
 	return html;
 	} 
 	const getStrForChat = function(msg){
- return `<div class="nick-cont"><b>${msg.fromi}:</b></div><div class="msg">${replaceSmilesInText(esci(msg.message))}</div><div class="time-cont"><span class="msg-time">${formatTimeOnly(msg.created_at?msg.created_at:Date().toString())}</span></div>`;
+ return `<div class="nick-cont"><b>${msg.froma}:</b></div><div class="msg">${replaceSmilesInText(esci(msg.message))}</div><div class="time-cont"><span class="msg-time">${formatTimeOnly(msg.created_at?msg.created_at:Date().toString())}</span></div>`;
 
 	}
 	
