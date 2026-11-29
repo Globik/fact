@@ -1,5 +1,5 @@
    body { margin: 10px; overflow: hidden; }
-       #glcanvas { display: block; width: 95vw; height: 800px; background:#000;border:2px solid green;margin:0 auto;}
+       #glcanvas { display: block; width: 95vw; height: 85vh; background:#000;border:2px solid green;margin:0 auto;}
         #info { position: absolute; top: 10px; left: 10px; color: white; font-family: monospace; pointer-events: none; z-index: 100;}
         button.bt { position: absolute; z-index: 100; cursor: pointer; padding: 5px 10px; background: #333; color: white; border: 1px solid #555; }
         #toggleTexBtn { top: 40px; right: 10px; }
@@ -19,7 +19,7 @@
 		height:50vh;
 	}
 }
-@media screen and (max-width: 801px) and (orientation: landscape){
+@media screen and (orientation: landscape){
 	#glcanvas{
 		height:90vh;
 	}

@@ -1,8 +1,8 @@
 
 const { login } = require('./login.js')
+const { ya_metric,ya_noscript } =require('./ya_metric.js');
 
-
-
+const {ya_script,ya_adv}=require('./ya_adv.js');
 	const game = function(n){
 	
 	return ` <!DOCTYPE html>
@@ -18,8 +18,10 @@ const { login } = require('./login.js')
 		<link href="/css/loader.css" rel="stylesheet">
 	
 		${n.css?set_css(n.css):''}
+		${ya_metric()}
+		${ya_adv()}
 		</head><body>
-		
+		${ya_noscript()}
 		
 		<div class="cont">
 		<a class="nava" href="/games/">Back</a>
@@ -28,6 +30,7 @@ const { login } = require('./login.js')
 	</div>
 		
 		${n.scripts?set_scripts(n.scripts):''}
+		${ya_script()}
 		</body></html>`;
 	}
 	module.exports = { game }

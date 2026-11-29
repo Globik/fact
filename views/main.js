@@ -5,6 +5,8 @@ const { getSeoText } = require('./getSeoText.js');
 const { footer } = require('./footer.js')
 const { warnig } = require('./warnig.js');
 const { mheader } = require('./mheader.js');
+const { ya_metric,ya_noscript } = require('./ya_metric.js');
+const {ya_script,ya_adv}=require('./ya_adv.js');
 
 function main(n){
 	const { lang , buser, user } = n;
@@ -32,14 +34,12 @@ return `
 		<meta name="msapplication-TileColor" content="#ffffff">
 		<meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
 		<meta name="theme-color" content="#ffffff">
-		<link rel="canonical" href="https://chatikon.ru${lang=='ru'?'':lang=='zh'?'/zh':'/en'}" />
-		<link rel="alternate" href="https://chatikon.ru" hreflang="ru" />
-		<link rel="alternate" href="https://chatikon.ru/en" hreflang="en" />
-		<link rel="alternate" href="https://chatikon.ru/zh" hreflang="zh" />
-<meta name="description" content="${lang=="ru"?"Чатикон — это чат-рулетка с видеосвязью для знакомств и общения в реальном времени. Находи новых друзей со всего мира случайным образом — просто включи камеру и начни чат!":
+		<link rel="canonical" href="https://chatikon.ru" />
+		
+<meta name="description" content="${lang=="ru"?"Стань популярным стримером! Транслируй свои игры, скиллы и эмоции тысячам зрителей. Удобный чат, настройки приватности и быстрый запуск эфира.":
 lang=='en'?"Chatikon is a video chat roulette for real-time meetups and conversations. Meet new friends from around the world instantly—just turn on your camera and start chatting!":
 lang=='zh'?'Chatikon - 与陌生人进行的随机视频聊天轮盘':''}" />
-  
+  ${ya_metric()}
  
   <meta property="og:title" content="${lang=="ru"?"Чатикон — чат-рулетка":
   lang=='en'?"Chat roulette: Free Random Video Chat with Strangers":
@@ -81,19 +81,16 @@ lang=='zh'?`与女孩和男孩进行的随机匿名视频聊天轮盘。 在Chat
  <!-- <script src="/js/adapter-latest.js"></script> -->
 <!-- <script src="/js/sound.js"></script> -->
 
-<script async src="https://yastatic.net/share2/share.js"></script>
+<!-- <script async src="https://yastatic.net/share2/share.js"></script> -->
 
+  ${ya_adv()}
 
-
-    <script>window.yaContextCb=window.yaContextCb||[]</script>
-    <script src="https://yandex.ru/ads/system/context.js" async></script>
+    
   </head>
   <body>
   <div class="mymain">
-    <noscript>
-    <div><img src="https://mc.yandex.ru/watch/103428143" style="position:absolute;left:-9999px;" alt=""/></div>
-      <strong>We're sorry but chatikon doesn't work properly without JavaScript enabled. Please enable it to continue.</strong>
-    </noscript>
+    ${ya_noscript()}
+    
   
     <input type="hidden" id="isLogin" value="${n.user?true:false}"/>
     <input type="hidden" id="userId" value="${n.user?n.user.id:0}">
@@ -117,69 +114,7 @@ ${footer(n)}
 ${login(n)}
 <script src="/js/login4.js"></script>
     <script src="/js/hjanus.js"></script>
-    	 <script>
-	 function getFloor(){
-window.yaContextCb.push(()=>{
-     if(Ya.Context.AdvManager.getPlatform()==='desktop'){
-		 
-		 Ya.Context.AdvManager.render({
-			 "blockId":"R-A-14255767-2",
-			"type":"floorAd",
-			"platform":"desktop",
-			"onClose":function(){
-			console.log("Reklama closed")
-			setTimeout(function(){
-				getFloor();
-			},6000*20);
-		
-		}
-			})
-		 }else{
-		 
-		 Ya.Context.AdvManager.render({
-		 "blockId":"R-A-14255767-1",
-		 "type":"floorAd",
-			"platform":"touch",
-			"onClose":function(){
-			console.log("Reklama closed")
-			setTimeout(function(){
-				getFloor();
-			},6000*20);
-		
-		}
-			
-		})
-			}
-			})
-		
-				
-			}
-			getFloor();
-	 </script>
-	 <!-- Yandex.RTB R-A-14255767-3 -->
-<script>
-setTimeout(function(){
-window.yaContextCb.push(() => {
-    Ya.Context.AdvManager.render({
-        "blockId": "R-A-14255767-3",
-        "type": "fullscreen",
-        "platform": "touch"
-    })
-})
-},1000*30);
-</script>
-<!-- Yandex.RTB R-A-14255767-4 -->
-<script>
-setTimeout(function(){
-window.yaContextCb.push(() => {
-    Ya.Context.AdvManager.render({
-        "blockId": "R-A-14255767-4",
-        "type": "fullscreen",
-        "platform": "desktop"
-    })
-})
-},1000*30);
-</script>
+    ${ya_script()}
        </body>
 </html>`;
 }

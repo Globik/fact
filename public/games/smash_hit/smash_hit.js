@@ -29,7 +29,7 @@ let camYaw = 0;
 let camPitch = 0;
 const MOVE_SPEED = 0.2;
 const ROTATE_SPEED = 0.003;
-
+let then = 0;
 let activeRooms = [];
 let currentLevelLength = 0;
 let USE_TEXTURE = true;
@@ -644,31 +644,31 @@ function spawnDebugCrystals() {
     const worldZ9=glbZ9+zShift;
     const x10 = 1.5-0.1;
     const y10 = 0.3;            
-    const z_xml_10 = -figa-(3*depth1)-19.85;
+    const z_xml_10 = -figa-(4*depth1)-3.85;//-figa-(3*depth1)-19.85;//3.85
     const glbZ10=-z_xml_10;
     const worldZ10=glbZ10+zShift;
     const x11 = -1.4;      
     const y11 = 0.3;            
-    const z_xml_11 = -figa-(3*depth1)-19.85;
+    const z_xml_11 = -figa-(4*depth1)-3.85;// -figa-(3*depth1)-19.85;
     const glbZ11=-z_xml_11;
     const worldZ11=glbZ11+zShift;
     const x12 = 2.5;       // Смещение по X lefts
     const y12 = 0.5;            
-    const z_xml_12 = -13.4375 - 7.25-16.7-4-16.2-16.2-1.5-5-5-5-1.2;
+    const z_xml_12 = -figa-(4*depth1)-14.05;//-figa-(4*depth1) -7.25-0.7-4-0.2-0.2-1.5-0.2;// ;//-13.4375 - 7.25-16.7-4-16.2-16.2-1.5-5-5-5-1.2;
     const glbZ12=-z_xml_12;
     const worldZ12=glbZ12+zShift;
     //door
      const x13 = -1.5;       // Смещение по X rights
     const y13 = 0.2;            
-    const z_xml_13 = -13.4375 - 7.25-16.7-4-16.2-16.2-1.5-5-5-5-1.2-16-2;
+    const z_xml_13 = -figa-(5*depth1)-16.05;//-figa-(5*depth1)-7.25-0.7-4-0.2-0.2-1.5-0.2-2;//-13.4375 - 7.25-16.7-4-16.2-16.2-1.5-5-5-5-1.2-16-2;
     const glbZ13=-z_xml_13;
     const worldZ13=glbZ13+zShift;
     const x14 = 1.5;       // Смещение по X lefts
     const y14 = 0.2;            
-    const z_xml_14 = -13.4375 - 7.25-16.7-4-16.2-16.2-1.5-5-5-5-1.2-16-2;
+    const z_xml_14 = -figa-(5*depth1)-16.05;//-13.4375 - 7.25-16.7-4-16.2-16.2-1.5-5-5-5-1.2-16-2;
     const glbZ14=-z_xml_14;
     const worldZ14=glbZ14+zShift;
-    // Кристалл 1
+    // Кристалл 1 //80+32=112
     glassObjects.push({
         pos: [x1, y1, worldZ1], 
         rotationY: 0,
@@ -921,8 +921,10 @@ uniform mat4 uProjectionMatrix;
 out vec3 vNormal;
 out vec3 vViewPos;
 out vec3 vBaseColor;
-
+out vec3 ulightpos;
+out vec3 vsurface;
 void main(void) {
+	ulightpos=vec3(20.,30.,50.);
     vec4 viewPos = uModelViewMatrix * vec4(aPosition, 1.0);
     gl_Position = uProjectionMatrix * viewPos;
     
@@ -930,6 +932,7 @@ void main(void) {
     vNormal = normalize(mat3(uModelViewMatrix) * aNormal);
     vViewPos = viewPos.xyz;
     vBaseColor = aColor.rgb;
+  //  vec3 swp=vec3(uModelViewMatrix*aPosition).xyz;
 }`;
 
 const CRYSTAL_FS = `#version 300 es
@@ -1189,7 +1192,7 @@ document.getElementById('resetBtn').onclick = () => {
     levelFinished = false;
     generateFullLevel();
     spawnDebugCrystals(); // Respawn after regen
-    if(!animationId)animationId=requestAnimationFrame(render);
+    if(!animationId)animationId=requestAnimationFrame(loop);
    
 };
 
@@ -1247,23 +1250,55 @@ function finishInit() {
     document.getElementById('info').innerText = `Ready! Level: ${currentLevelLength.toFixed(1)}. Crystals: ${glassObjects.length}.`;
     
     // Start Render Loop
-   //animationId = requestAnimationFrame(render);
-   render();
+   animationId = requestAnimationFrame(loop);
+  // render();
 }
+  const camrad=0.5;
+  const camera={prevdist:0,distance:0,speed:3};
+  const player={prevx:0,prevy:0,x:0,y:0};
+	const FIXED_STEP=1/60;
+	let accum=0;
+	let lastTime=null;
+	let shaderTime=0;
+	const prevcampos=new Float32Array(3);
+	const rendercampos=new Float32Array(3);
+	
+	document.addEventListener('visibilitychange',function(){
+		if(!document.hidden){
+			lastTime=null;
+			accum=0;
+		}
+	})
 	const speed = 0.15;
     const fx = Math.sin(camYaw);
     const fz = Math.cos(camYaw);
-function render(time) {
-    if (!startTime) startTime = time;
-    const elapsedSeconds = (time - startTime) / 1000;
+function loop(time) {
+	//time*=0.001;
+	//time*=1000.0;
+    if (lastTime===null){
+		lastTime=time;
+		if(animationId)animationId=requestAnimationFrame(loop);
+		return;
+	} 
+   // const elapsedSeconds =  (time - startTime) / 10000*10;
+    //then=time;
  
-   
+     let frameTime=(time-lastTime)/1000;
+     lastTime=time;
+     if(frameTime > 0.25) frameTime=0.25;
+     accum+=frameTime;
+     shaderTime+=frameTime;
+     while(accum>=FIXED_STEP){
+		 updatePhysics(FIXED_STEP)
+		 accum -=FIXED_STEP;
+	 }
+	 const alp=accum/FIXED_STEP;
     //  console.log('cam ',camPos[2])
-    
- 
+    render(alp,time/1000);
+ /*
   if(isMoving || abba){
-        camPos[0] += fx * speed;
-        camPos[2] += fz * speed;
+        camPos[0] += fx*elapsedSeconds;
+        camPos[2] += fz*elapsedSeconds;
 	}
 	//else if(isMoving || saka){
 	  //   camPos[0] -= fx * speed;
@@ -1282,7 +1317,9 @@ function render(time) {
         document.getElementById('info').innerText = "LEVEL COMPLETE! Press Reset.";
         // levelFinished = true; // Optional stop
     }
-
+ */
+ 
+ /*
     gl.clearColor(FOG_MIDDLE[0], FOG_MIDDLE[1], FOG_MIDDLE[2], FOG_MIDDLE[3]);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
@@ -1339,8 +1376,8 @@ function render(time) {
             
             const fogRGB = new Float32Array([FOG_MIDDLE[0], FOG_MIDDLE[1], FOG_MIDDLE[2]]);
             gl.uniform3fv(crystalLoc.fogColor, fogRGB);
-            gl.uniform1f(crystalLoc.fogClearDist, /*Number(fuck.value)*/10.);//10.
-            gl.uniform1f(crystalLoc.fogDensity, /*Number(fuck2.value)*/.28);//.05 .48
+            gl.uniform1f(crystalLoc.fogClearDist, 10.);//10.
+            gl.uniform1f(crystalLoc.fogDensity, .28);//.05 .48
           //  gl.uniform1f(crystalLoc.fogfuck, Number(fuck3.value));
 
             gl.bindVertexArray(crystalVAO);
@@ -1358,11 +1395,152 @@ function render(time) {
         }
     }
 
-  
-  if(animationId)animationId=requestAnimationFrame(render);
+  */
+  if(animationId)animationId=requestAnimationFrame(loop);
 }
+	function render(alp, timeSeconds){
+		const renderdist=camera.prevdist+(camera.distance-camera.prevdist)*alp;
+		//rendercampos[0]=renderdist;//camPos[0];
+		rendercampos[0]=prevcampos[0]+(camPos[0]-prevcampos[0])*alp;
+		//rendercampos[0]=camPos[0]+(camPos[0]+prevcampos[0])*alp;
+		rendercampos[1]=camPos[1];
+		//rendercampos[2]=camPos[0]+(prevcampos[0]-camPos[0])*alp;
+		rendercampos[2]=prevcampos[2]+(camPos[2]-prevcampos[2])*alp;
+		gl.clearColor(FOG_MIDDLE[0], FOG_MIDDLE[1], FOG_MIDDLE[2], FOG_MIDDLE[3]);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthFunc(gl.LEQUAL);
+    gl.disable(gl.CULL_FACE); // Draw both sides for debugging/simplicity
+    gl.disable(gl.BLEND);     // Opaque pass only
 
+    if (activeRooms.length > 0) {
+        //const targetX = camPos[0] + Math.sin(camYaw) * Math.cos(camPitch);
+        //const targetY = camPos[1] + Math.sin(camPitch);
+       // const targetZ = camPos[2] + Math.cos(camYaw) * Math.cos(camPitch);
+		const targetX=rendercampos[0]+ Math.sin(camYaw) * Math.cos(camPitch);;
+		const targetY=rendercampos[1] + Math.sin(camPitch);
+		const targetZ=rendercampos[2]+Math.cos(camYaw) * Math.cos(camPitch);
+        const viewMatrix = lookAt(camPos, [targetX, targetY, targetZ], [0, 1, 0]);
+        const projMatrix = perspective(Math.PI / 3, canvas.width / canvas.height, 0.1, 500.0);
+
+        // --- PASS 1: DRAW ROOMS ---
+        gl.useProgram(program);
+        gl.uniformMatrix4fv(locUniformProjection, false, projMatrix);
+       // gl.uniform1f(locUniformFogStart, 10.0);
+       // gl.uniform1f(locUniformFogEnd, 15.0);
+        gl.uniform4fv(locUniformLowerFog, new Float32Array(FOG_LOWER));
+        gl.uniform4fv(locUniformMiddleFog, new Float32Array(FOG_MIDDLE));
+        gl.uniform4fv(locUniformUpperFog, new Float32Array(FOG_UPPER));
+        
+        if (globalTexture) {
+            gl.activeTexture(gl.TEXTURE0);
+            gl.bindTexture(gl.TEXTURE_2D, globalTexture);
+            gl.uniform1i(locUniformTex, 0);
+        }
+        gl.uniform1i(locUniformUseTexture, USE_TEXTURE ? 1 : 0);
+
+        for (const room of activeRooms) {
+            if (!room.geometry.gpuBuffers) {
+                room.geometry.gpuBuffers = uploadGeometryToGPU(room.geometry);
+            }
+            const bufs = room.geometry.gpuBuffers;
+            const shift = room.geometry.meta.zShift || 0;
+            const finalZOffset = room.zOffset + shift;
+
+            const modelMatrix = createTranslationZ(finalZOffset);
+            const modelViewMatrix = multiplyMatrices(viewMatrix, modelMatrix);
+
+            gl.bindVertexArray(bufs.vao);
+            gl.uniformMatrix4fv(locUniformModelView, false, modelViewMatrix);
+            gl.drawElements(gl.TRIANGLES, bufs.idxCount, bufs.idxType, 0);
+        }
+        gl.bindVertexArray(null);
+
+        // --- PASS 2: DRAW CRYSTALS ---
+        if (crystalVAO && glassObjects.length > 0) {
+            gl.useProgram(crystalProgram);
+            gl.uniformMatrix4fv(crystalLoc.projection, false, projMatrix);
+            
+            const fogRGB = new Float32Array([FOG_MIDDLE[0], FOG_MIDDLE[1], FOG_MIDDLE[2]]);
+            gl.uniform3fv(crystalLoc.fogColor, fogRGB);
+            gl.uniform1f(crystalLoc.fogClearDist, 10.);//10.
+            gl.uniform1f(crystalLoc.fogDensity, .28);//.05 .48
+          //  gl.uniform1f(crystalLoc.fogfuck, Number(fuck3.value));
+
+            gl.bindVertexArray(crystalVAO);
+
+            for (const obj of glassObjects) {
+                if (!obj.alive) continue;
+                
+                const modelMatrix = composeTRS(obj.pos, obj.rotationY, obj.scale);
+                const modelViewMatrix = multiplyMatrices(viewMatrix, modelMatrix);
+                
+                gl.uniformMatrix4fv(crystalLoc.modelView, false, modelViewMatrix);
+                gl.drawElements(gl.TRIANGLES, crystalIndexCount, gl.UNSIGNED_SHORT, 0);
+            }
+            gl.bindVertexArray(null);
+        }
+    }
+
+		
+	}
+	let spee=6;
+	function updatePhysics(dt){
+		
+		let bu=116.0;
+		/*
+		let corlen=12*5*32*1;
+		camera.prevdist=camera.distance;
+		let nextdistance=camera.distance+camera.speed*dt;
+		//console.warn("nextdistance ",nextdistance);
+		if(nextdistance > corlen){
+			nextdistance=corlen;
+		}
+		
+		//for(const obstacle of obstacles){
+			//if(!obstacle.enabled || obstacle.depth)continue;
+		const obstart=bu;
+		const obend=bu+0.1;
+		const camstart=camera.prevdist-camrad;
+		const camend=nextdistance+camrad;
+		if(camend >= obstart && camstart <= obend ){
+			//obstacle.hit=true;
+			nextdistance=obstart-camrad;
+			camera.speed=0;
+			onobsthit();
+			//break;
+		}
+	//	if(isMoving || abba){
+     //   camPos[0] += fx*elapsedSeconds;
+     //   camPos[2] += fz*elapsedSeconds;
+	//}
+	//}
+	camera.distance=nextdistance;
+	*/
+	if(isMoving){
+	prevcampos[0]=camPos[0];
+	prevcampos[2]=camPos[2];
+	camPos[0]+=fx*spee*dt;
+	let nextdist=camPos[2]+=fz*spee*dt;
+	const obstart=bu;
+		const obend=bu+0.1;
+		const camstart=prevcampos[2]-camrad;
+		const camend=nextdist+camrad;
+		if(camend >= obstart && camstart <= obend ){
+			//obstacle.hit=true;
+			nextdist=obstart-camrad;
+			//camera.speed=0;
+			//onobsthit();
+			isMoving=false;
+			spee=0;
+			alert("yes")
+			//break;
+		}
+	//console.log('z ',prevcampos[2])//114.59
+}
+ 
+	}
 	
 
 
@@ -1372,7 +1550,7 @@ function dostart(){
 	
 	console.log('anim ',animationId)
 	isMoving=!isMoving;
-		if(!animationId)animationId = requestAnimationFrame(render);
+		if(!animationId)animationId = requestAnimationFrame(loop);
 		
 	//}
 }

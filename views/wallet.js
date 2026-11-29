@@ -1,3 +1,5 @@
+const { ya_metric,ya_noscript } =require('./ya_metric.js');
+const {ya_script,ya_adv}=require('./ya_adv.js');
 const { login } = require('./login.js');
 const { nav } = require('./nav.js');
 const { footer } = require('./footer.js');
@@ -18,9 +20,11 @@ let wallet=function(n){
 	<link href="/css/myfooter.css" rel="stylesheet">
 	<link href="/css/loader.css" rel="stylesheet">
 		<link href="/css/wallet.css" rel="stylesheet">
+		${ya_metric()}
+		${ya_adv()}
 		</head><body>
 		<div class="mymain">
-		
+		${ya_noscript()}
 		
 		${nav(n)}
 		${mheader(n)}
@@ -41,6 +45,7 @@ let wallet=function(n){
 		
 		<script src="/js/wallet.js"></script>
 		<script src="/js/login4.js"></script>
+		${ya_script()}
 		</body></html>`;
 }
 module.exports = { wallet }
