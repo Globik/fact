@@ -149,7 +149,7 @@ app.get("/", async(req, res)=>{
 	//console.log('session ', req.session , ' and ', req.session.suka);
 	let sess = getShortTimeId();
 	req.session.suka = sess;
-	
+	sendmessage({format:"html", txt: "visit a main" });
 	res.rendel('main', { tok: token, sess: (req.user?req.user.id:req.session.suka), lang: 'ru', uuid: crypto.randomUUID() });
 })
 
