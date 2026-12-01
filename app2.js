@@ -5,7 +5,7 @@ const url = require('url');
 // sudo scp .env root@chatikon.ru:fact  unable to get local issuer certificate
 const express = require('express');
 const {ExpressPeerServer} = require('peer');
-//const { oni, oni1 } = require('./libs/web_push.js');
+
 var WebSocket = require('ws');
 const crypto = require('crypto');
 const passport = require("passport");
@@ -32,11 +32,7 @@ const rateLimit = require('express-rate-limit');
 const { sendmessage, maximg } = require('./libs/maxbot.js');
 const axios = require('axios').default;
 
-const VIDEOCHAT_TG_ID = '-1002494074502';
 
-const me = '4100118676103827'; 
-const er = '410016439442251'; 
-var JETZT = er;
 const bodyParser =require('body-parser');
 
 var cors = require('cors')
@@ -50,21 +46,6 @@ config();
 
 
 
-async function ibot(){
-	try{
-		//await bot.sendMessage(gr_id, 'Hello Alik!!!');
-		 axios.post(`https://api.telegram.org/bot${tg_api}/sendMessage`, {
-    chat_id: grid,
-    text: 'hello alik',
-    parse_mode: 'html',
-    disable_notification: true
-  });
-	}catch(e){
-		console.log(e);
-		}
-}
-//ibot();CREATE USER 'roulet'@'localhost' IDENTIFIED BY 'roulet';
-
 const pool = mariadb.createPool({ 
   //  host: process.env.DB_HOST, 
     user: process.env.DB_USER, 
@@ -75,13 +56,13 @@ const pool = mariadb.createPool({
     bigIntAsNumber: true
 });
 const app = express();
-//const app=http2ExpressBridge(express)
+
 const suka = "./public";
 
 app.use(express.static(suka));
 if(process.env.DEVELOPMENT !=="yes")app.set('env','production')
 //app.use(cors());
-//app.use('/turn', limiter)
+
 app.use(express.json());
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
@@ -99,56 +80,7 @@ app.use(session({
 	},
 	maxAge: 24 * 60 * 60 * 1000
 }))
-/*
-app.use('/janus', createProxyMiddleware({ //8989
-	target:'ws://0.0.0.0:8188',
-	ws:true,
-	changeOrigin:true,
-	pathRewrite:{
-		'^/janus':''
-	}
-}))*/
-var stun = null;
-var testshopid;
-var testshopsecret;
-var istestheart;
 
-var yoomoney_client_id;
-var yoomoney_secret;
-var yoomoney_token;
-var y_notif;
-async function getstun(){
-	let a;
-try{
-		a = await pool.query('select * from sets');
-	//a=await pool.query('select*from users');
-		//console.log("stun: ", a/*[0].stun*/);
-		//console.log('stun2 ', JSON.parse(a[0].stun).stun2);
-		//stun = JSON.parse(a[0].stun);
-		if(a.length > 0){
-			stun = a[0].stun;
-			testshopid = a[0].testshopid;
-			//testshopid='suka'
-			testshopsecret = a[0].testshopsecret;
-			//console.log("here ",testshopid, testshopsecret);
-			istestheart = a[0].istestHeart;
-			//console.log("istest heart ",  istestheart, (istestheart==1?true:false));
-			yoomoney_client_id = a[0].yoomoney_client_id;
-			yoomoney_secret = a[0].yoomoney_secret;
-			//console.log("yoomoney_client_id: ", yoomoney_client_id);
-			yoomoney_token = a[0].yoomoney_token;
-			//console.log('token : ', yoomoney_token);
-			y_notif = a[0].y_notif;
-			//console.log('y_notif', y_notif);
-			//var quant_n=5;
-			//var userid='5';
-			//await pool.query('update users set theart=theart+(?),heart=1 where id=(?)', [ quant_n, userid ]);
-		}
-	}catch(err){
-		console.log('db error =>', err);
-	}
-}
-getstun();
 app.use(passport.initialize());
 app.use(passport.session());
 app.use(async(req, res, next)=>{
@@ -157,53 +89,7 @@ app.use(async(req, res, next)=>{
 	var langstr = (isln&&isln.includes('ru')? 'ru':isln&&isln.includes('zh')?'zh': 'en');
 	//console.log('langstr ',req.get('Accept-Language') );
   req.app.locals.ln =  langstr;
-	req.app.locals.stun = stun;
-	req.app.locals.testshopid = testshopid;
-	req.app.locals.testshopsecret = testshopsecret;
-	//console.log('req.app.locals.stun ', req.app.locals.stun);
-	req.app.locals.istestheart = istestheart;
 	
-	req.yoomoney_client_id = yoomoney_client_id;
-	req.yoomoney_secret = yoomoney_secret;
-	req.yoomoney_token = yoomoney_token;
-	
-	req.y_notif = y_notif;
-	//console.log("method ", req.method, " path ",  req.path);
-	//console.log("HERE 2 ",stun,testshopid,testshopsecret, req.app.locals.testshopid, req.app.locals.testshopsecret);
-	//console.log(testshopsecret);
-	if(req.method == "POST"){
-		if(req.isAuthenticated()){
-			if(req.path == "/api/setstun"){
-				try{
-				stun = JSON.stringify(req.body, null, 2);
-				req.app.locals.stun = stun;
-			}catch(err){
-				//console.log(err);
-				stun = null;
-			}
-			}else if(req.path == "/api/setTestPayment"){
-		
-				//console.log("here ",req.body);
-				if(req.body.testshopid && req.body.testshopsecret){
-					testshopid = req.body.testshopid;
-					testshopsecret = req.body.testshopsecret;
-					req.app.locals.testshopid = testshopid;
-					req.app.locals.testshopsecret = testshopsecret;
-				}
-			}else if(req.path == "/admin/saveYoomoney"){
-				if(req.body.client_id && req.body.client_secret){
-					yoomoney_client_id = req.body.client_id;
-					yoomoney_secret = req.body.client_secret;
-					req.yoomoney_client_id = yoomoney_client_id;
-					req.yoomoney_secret = yoomoney_secret;
-				}}else if(req.path == "/admin/saveNotif"){
-					//console.log("*** REALLY",req.body.y_notif );
-				y_notif = req.body.y_notif;
-					req.y_notif = y_notif;
-				}else{}
-				
-			}else{}
-		}
 		next();
 	})
 
@@ -220,11 +106,7 @@ app.use('/donationalerts', donationalerts.router);
  wallet(app);
  games(app);
  developers(app);
-var imgData = {};
-const getUservkUrl = `https://api.vk.com/method/users.get`;
-const skey='48b5165748b5165748b516572a4ba88941448b548b516572e682a9cdaa4cd958d2d985d';
-const vkey = 'fM8VjwulM3xw9cJhFDIq';
-const vparam = 5.199;
+
 app.get('/errnotfound', async(req,res)=>{
 	res.rendel('errnotfound',{});
 })
@@ -237,21 +119,8 @@ function createJWT(payload, secret){
 		
 	});
 }
-async function botMessage(txt){
-	if(process.env.DEVELOPMENT == 'yes')return;
-	try{
-		await axios.post(`https://api.telegram.org/bot${tg_api}/sendMessage`, {
-    chat_id: VIDEOCHAT_TG_ID,
-    text: txt,
-    parse_mode: 'html',
-    disable_notification: false
-  });
-	}catch(e){
-		console.log(e);
-		}
-}
 
-// const router = express.Router();
+
 function getShortTimeId() {
   const now = new Date();
   
@@ -280,11 +149,8 @@ app.get("/", async(req, res)=>{
 	//console.log('session ', req.session , ' and ', req.session.suka);
 	let sess = getShortTimeId();
 	req.session.suka = sess;
-	//console.log('sess ', req.session);
-	//console.log('session ', req.session , ' and ', req.session.suka);
-	//botMessage("jemand on /");
-	//sendmessage({format:"html", txt: "Jemand on main"});
-	res.rendel('main', { tok: token, ip: ip, sess: (req.user?req.user.id:req.session.suka), mediasoupadmin: mediasoupadmin, imgData: imgData, lang: 'ru', yacount: JETZT, uuid: crypto.randomUUID(), VK:false });
+	
+	res.rendel('main', { tok: token, sess: (req.user?req.user.id:req.session.suka), lang: 'ru', uuid: crypto.randomUUID() });
 })
 
 app.post("/maxwebhook", async(req,res)=>{
@@ -311,28 +177,13 @@ function getidata(n){
 	});
 	return s;
 }
-app.get("/demospace", async(req, res)=>{
-	console.log('session in demospace ', req.session, ' and ', req.session.suka);
-	res.rendel('demospace',{});
-})
+
 app.get("/jstream", async(req, res)=>{
 	let token = createJWT({ mama: shortid()}, jwtsecret );
 	//botMessage('see alik');
 	res.json({message:'ok'});
 //	res.rendel('jstream',{ tok: token,lang:'ru' });
 })
-/*
- [
- {
- "emitter":"MyJanusInstance","type":64,"timestamp":1790453316175419,"session_id":2950577386936459,"handle_id":4009232328809222,
- * "event":
- * {
- * "plugin":"janus.plugin.videoroom",
- * "data":
- * {
- * "event":"destroyed","room":10650909
- * }}}]
-*/
 
 
 
@@ -367,28 +218,7 @@ app.post("/januscb", async(req,res)=>{
 }
 	res.json({message:'ok'});
 })
-const devlovetok = "ulC59bAUDtkH_pXtfO5Zvg_IJECp242NcfmMcfrPxRZGnehZXjHGLgDBaAPbJdXO";
-// key e9483027fb324eb2
-// iv B853ACD2950AF9E1
-// cb url https://chatikon.ru/cb/love
-app.post('/lovetoken', async(req, res)=>{
-	let { uid, uname } = req.body;
-	if(!uid || !uname){
-		return res.json({ error: true, message: 'no data' });
-	}
-	try{
-		const result=await axios.post("https://api.lovense-api.com/api/basicApi/getToken",{
-			token:devlovetok,
-			uid: uid,
-			uname: uname
-		});
-		console.log('data ', result.data);
-		res.json({message: result.data.message,authToken:result.data.data.authToken });
-	}catch(e){
-		return res.json({ error: true, message: e });
-	}
-})
- 
+
 
 
 
@@ -423,380 +253,8 @@ app.post('/logout', (req, res)=>{
 	res.json({message: "ok", status:200 });
 })
 
-//app.get('/auth/telegram-login/callback', passport.authenticate('telegram-login', { session: true, successRedirect: '/about', failureRedirect:'/about'}))
 
-
-/* username id hash auth_date first_name
- * 
- * userData  {
-  id: '887539364',
-  displayName: 'Alik',
-  name: { familyName: undefined, givenName: 'Alik' },
-  username: 'Globik2',
-  profileUrl: 'https://t.me/Globik2',
-  provider: 'telegram-login',
-  _json: {
-    id: '887539364',
-    first_name: 'Alik',
-    username: 'Globik2',
-    auth_date: '1725640577'
-  },
-  _raw: {
-    id: '887539364',
-    first_name: 'Alik',
-    username: 'Globik2',
-    auth_date: '1725640577',
-    hash: 'f8d4d60e1830c7f51b28a2d24bf8ccfad4f3d15caf74990037d00bf15a7e23ef'
-  }
-}
-
- */ 
-
-
-app.get('/cb1', async(req, res)=>{
-	let db = req.db;
-	if(req.query&&req.query.code){
-		try{
-			let d = {
-				code: req.query.code,
-				client_id: req.yoomoney_client_id,
-				grant_type: 'authorization_code',
-				redirect_uri:'https://rouletka.ru/cb1',
-				client_secret: req.yoomoney_secret
-			}
-			let r = await axios.post('https://yoomoney.ru/oauth/token', d,{headers: {
-    'content-type': 'application/x-www-form-urlencoded' 
-    }
-    });
-   // console.log("data : ", r.data);
-    if(r.data.access_token){
-		let a = r.data.access_token;
-	//	console.log("YES access_token: ", a);
-		yoomoney_token = a;
-		req.yoomoney_token = a;
-		await db.query('update sets set yoomoney_token=(?)', [ a ] );
-		res.rendel('atoken', { message: "Получили токен " + a });
-	}else{
-		//console.log("no access_token");
-		res.rendel('atoken', { message: "Неудача:  " + r.data.error  });
-	}
-		}catch(err){
-		//	console.log(err);
-			res.rendel('atoken', { message: err });
-		}
-		
-	}else{
-	res.rendel('atoken', { message: req.query.error });
-}
-})
-/*
-notification_type: 'p2p-incoming',
-  bill_id: '',
-  amount: '174.23',
-  datetime: '2024-05-17T10:36:10Z',
-  codepro: 'false',
-  sender: '41001000040',
-  sha1_hash: '03cfe527cab959f587a77085a851c3ac8b11dd19',
-  test_notification: 'true',
-  operation_label: '',
-  operation_id: 'test-notification',
-  currency: '643',
-  label: ''
-  * 
-  * 
-  * 
-  * 
-  * ============\
-  *  notification_type: 'card-incoming',
-  zip: '',
-  bill_id: '',
-  amount: '1.94',
-  firstname: '',
-  codepro: 'false',
-  withdraw_amount: '2.00',
-  city: '',
-  unaccepted: 'false',
-  label: 'id=3076&c=5',
-  building: '',
-  lastname: '',
-  datetime: '2024-05-17T11:42:54Z',
-  suite: '',
-  sender: '',
-  phone: '',
-  sha1_hash: '26a45637e6dc053291d20744be20a56922999972',
-  street: '',
-  flat: '',
-  fathersname: '',
-  operation_label: '2dd95647-0011-5000-9000-1ce77551b7bd',
-  operation_id: '769261374481140080',
-  currency: '643',
-  email: ''
-}
-li:  26a45637e6dc053291d20744be20a56922999972
-sha: 26a45637e6dc053291d20744be20a56922999972
-HASH IS GUET
-SqlError: (conn=301, no: 1064, SQLState: 42000) You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '`' at line 1
-sql: update users set theart=theart+(?),heart=1 where id=(?)` - parameters:[5,'3076']
-    at module.exports.createError (/root/apikon/node_modules/mariadb/lib/misc/errors.js:64:10)
- notification_type: 'p2p-incoming',
-  bill_id: '',
-  amount: '1.98',
-  codepro: 'false',
-  withdraw_amount: '2.00',
-  unaccepted: 'false',
-  label: 'id=3076&c=5',
-  datetime: '2024-05-30T10:23:03Z',
-  sender: '4100118676103827',
-  sha1_hash: '72d6ef5bbbdb1368abd1fdc2cf1ca91cd0980696',
-  operation_label: '2dea6740-0011-5000-a000-140dd82f7fa7',
-  operation_id: '770379783211600084',
-  currency: '643'
-====
-*  notification_type: 'p2p-incoming',
-  bill_id: '',
-  amount: '1.98',
-  codepro: 'false',
-  withdraw_amount: '2.00',
-  unaccepted: 'false',
-  label: 'id=3076&c=5',
-  datetime: '2024-05-30T10:52:55Z',
-  sender: '4100118676103827',
-  sha1_hash: '1a0dde6e99b17fa7ff8e6e5c41880483109a9e6a',
-  operation_label: '2dea6e3f-0011-5000-8000-1ef098a52e08',
-  operation_id: '770381575877630108',
-  currency: '643'
-
-*/
-
-var wi1 = {
-  notification_type: 'p2p-incoming',
-  bill_id: '',
-  amount: '1.98',
-  codepro: 'false',
-  withdraw_amount: '2.00',
-  unaccepted: 'false',
-  label: 'id=3076&c=5',
-  datetime: '2024-05-30T11:17:51Z',
-  sender: '4100118676103827',
-  sha1_hash: 'aef11d6c5e21ea96974d5138c4a9465740f0dfb7',
-  operation_label: '2dea741b-0011-5000-a000-1cffa12cd341',
-  operation_id: '770383071555008108',
-  currency: '643'
-}
-var wi2={
-  notification_type: 'p2p-incoming',
-  bill_id: '',
-  amount: '1.98',
-  codepro: 'false',
-  withdraw_amount: '2.00',
-  unaccepted: 'false',
-  label: 'id=3076\&c=5',
-  datetime: '2024-05-30T11:33:29Z',
-  sender: '4100118676103827',
-  sha1_hash: '4b6a3a017adf45f5fa6834d653c2e2efc8832606',
-  operation_label: '2dea77c5-0011-5000-a000-125001ba8330',
-  operation_id: '770384009832968088',
-  currency: '643'
-}
-var wi3={
-  notification_type: 'p2p-incoming',
-  bill_id: '',
-  amount: '1.98',
-  codepro: 'false',
-  withdraw_amount: '2.00',
-  unaccepted: 'false',
-  label: 'id=3076*c=5',
-  datetime: '2024-05-30T12:06:15Z',
-  sender: '4100118676103827',
-  sha1_hash: '7c38f10c3bad1667bb5c68a5b7074a1b37394c31',
-  operation_label: '2dea7f73-0011-5000-a000-1e665691c32e',
-  operation_id: '770385975307952108',
-  currency: '643'
-}
-var wi={
-	 
-  notification_type: 'card-incoming',
-  zip: '',
-  bill_id: '',
-  amount: '1.94',
-  firstname: '',
-  codepro: 'false',
-  withdraw_amount: '2.00',
-  city: '',
-  unaccepted: 'false',
-  label: 'id=3076&c=5',
-  building: '',
-  lastname: '',
-  datetime: '2024-06-09T04:55:20Z',
-  suite: '',
-  sender: '',
-  phone: '',
-  sha1_hash: 'f160116ba94bdbf1be1f52627d337643e98d289e',
-  street: '',
-  flat: '',
-  fathersname: '',
-  operation_label: '2df74931-0011-5000-9000-1c62a771e8ea',
-  operation_id: '771224120343575116',
-  currency: '643',
-  email: ''
-
-}
-
-//${notification_type}&${operation_id}&${amount}&${currency}&${datetime}&${sender}&${codepro}&${notification_secret}&${label}`
-//const s2='card-incoming&769261374481140080&1.94&643&2024-05-17T11:42:54Z&&false&xY6P7xpSQbKBYFT0jmXtym+t&id=3076&c=5'
-//const fucker = 'ZmV0Y7SBS8z1b0CIEWhKb9Qk';//ZmV0Y7SBS8z1b0CIEWhKb9Qk
-const fucker = 'ZmV0Y7SBz1b0CIEWhKb9Qk';//LXLMTe9hgGIJcBTFfClIEMR4'
-const s2 = `${wi.notification_type}&${wi.operation_id}&${wi.amount}&${wi.currency}&${wi.datetime}&${wi.sender}&${wi.codepro}&${fucker}&${wi.label}`;
-//console.log('si2 ', s2)
-let sha1_ha = wi.sha1_hash;
-let sh = crypto.createHash('sha1')
-let li = sh.update(s2).digest('hex')
-//console.log('li: ',li)
-//console.log('sha:', sha1_ha)
-if(li==sha1_ha){
-	//console.log("OK");
-}else{
-	//console.log('not ok');
-}
-
-
-async function setPrem(){
-	try{
-//	let a = await pool.query(`update users set prem="y", mon=(?) where id=5`, [ Date.now() ]);
-	let a = await pool.query('select prem, mon from users');
-	//let a = await pool.query('update users set prem="n", mon=null where id=5', [])
-	//console.log(a);
-}catch(e){
-	console.log(e)
-	}
-}
-//setPrem()
-var sis="false";
-var ww='Unknown';
-var bh;
-if(sis=="false"||ww=='Unknown'|| bh==undefined){
-	console.log('bh please login ', bh);
-}else{
-	console.log('yes');
-}
-var iii2 = 0;
-const dummy2 = new Map();
-//var gridi = '887539364';
-//	sendTelega({ grid: gridi, txt: "jemand buy partner vsnos"});
-app.post('/testyoomoney1', async(req, res)=>{
-	var gridi = '887539364';
-	try{
-	sendTelega({grid:gridi, txt: "*** CALLBACK! *** test youmany"+JSON.stringify(req.body) });
-}catch(e){
-	sendTelega({grid:gridi, txt: "not ok cb "+e});
-}
-let { notification_type,
-		operation_id,
-		amount,
-		currency,
-		datetime,
-		sender,
-		codepro,
-		sha1_hash, 
-		label,
-		widthdraw_amount,
-		unaccepted
-		 } = req.body;
-		 const buka1 = 1;
-	//	const notification_secret = 'LXLMTe9hgGIJcBTFfClIEMR4';
-		const notification_secret = req.y_notif;//xY6P7xpSQbKBYFT0jmXtym+t  xY6P7xpSQbKBYFT0jmXtym+t
-		console.log('notofication secret', notification_secret);
-let str = `${notification_type}&${operation_id}&${amount}&${currency}&${datetime}&${sender}&${codepro}&${notification_secret}&${label}`
-	const paramStr = new URLSearchParams(label);
 	
-	//dummy2.set(iii2, req.body);
-	
-	iii2++;
-	let db = req.db;
-let sh = crypto.createHash('sha1')
-let li = sh.update(str).digest('hex')
-//console.log('li: ',li)
-//console.log('sha:', sha1_hash)
-//if(li == sha1_hash){
-//console.log('HASH IS GUET')
-let userid = paramStr.get('id');
-let quant = paramStr.get('c');
-let prem = paramStr.get('p');
-let enti = paramStr.get('enti');
-let quant_n = Number(quant);
-//if(unaccepted == 'false'){
-try{
-	//console.log("updating users in db");
-	if(quant){
-	await db.query('update users set theart=theart+(?),heart=1 where id=(?)', [ quant_n, userid ]);
-}
-	if(prem){
-		if(prem && Number(prem)==100){
-	try{
-		sendTelega({grid:gridi, txt: "pokupka premiu acc "+userid});
-		await db.query(`update users set prem="y",mon=(?) where id=(?)`, [ Date.now(), userid ]);
-	}catch(e){
-		//console.log(e);
-		sendTelega({grid:gridi, txt: "not ok prem "+e});
-		return res.status(200).send({ message: "not ok" });
-		}
-		
-		}else if(prem && Number(prem) == 300){
-			try{
-				let ipi = paramStr.get('ip');
-				sendTelega({grid:gridi, txt: " ok ban "+userid});
-				await db.query(`delete from ban where usid=(?)`, [ userid ]);
-				await db.query(`update users set brole='non' where id=(?)`, [ userid ]);
-			}catch(e){
-			//	console.log(e);
-			sendTelega({grid:gridi, txt: "not ok for ban "+e});
-				return res.status(200).send({ message: "not ok" });
-			}
-		}else if(prem && Number(prem) == 900){
-			let ipi = paramStr.get('ip');
-			let coma = 'c';
-			try{
-				
-				coma = await db.query(`delete from banip where ip=(?)`, [ ipi ]);
-				try{
-				sendTelega({grid:gridi, txt: " кто-то разбанивает свой айпи адрес "+ ipi });
-			}catch(e){}
-			}catch(e){
-				sendTelega({grid:gridi, txt: "not ok for ban out ip "});
-				return res.status(200).send({ message: "not ok ban out ip" });
-			}
-		}
-}
-if(enti){
-	await db.query(`update users set entr=1 where id=(?)`, [ userid ]);
-	var gri = '887539364';
-	sendTelega({ grid: gri, txt: "jemand buy partner vsnos"});
-}
-
-}catch(err){
-	//console.log(err);
-	var gri = '887539364';
-	sendTelega({ grid: gri, txt: err});
-	return res.status(200).send({ message: "not ok" });
-}
-//}else{
-//	return res.status(200).send({ message: "not ok" });
-//}
-//}else{
-	let si = "HASH IS NOT GUET";
-	//console.log(si);
-	var gri = '887539364';
-	//sendTelega({ grid: gri, txt: si});
-	//return res.status(200).send({ message: "not ok" });
-//}
-
-	res.status(200).send({ message: "OK" });
-})
-
-app.post('/api/takeCb2', async(req, res)=>{
-	let a = (dummy2.size==0?"Nothing": [...dummy2]);
-	res.json({ message: a });
-})
 
 app.post('/setfingerprint', async(req, res)=>{
 	let { str } = req.body;
@@ -815,254 +273,10 @@ function sha1(str){
 	return crypto.createHash('sha1').update(str).digest('hex');
 }
 
-
-
-
-app.post('/cb/tgwebhook', async(req, res)=>{
-	//console.log("*** CALLBACK from TELEGA! *** ", req.body);
-	//dummy3.set(iii3, req.body);
-	iii3++;
-	const grid = '887539364';
-	let { update_id, callback_query, pre_checkout_query, message } = req.body;
-	try{
-	if(callback_query){
-	let { data } = callback_query;
-	if(data){
-		const paramStr = new URLSearchParams(data);
-		
-		const action = paramStr.get('action');
-		if(action){
-			if(action == 'gold'){
-				const usid = paramStr.get('usid');
-				const nick = paramStr.get('nick');
-				let ph = callback_query.message.photo;
-				const file_id = ph[ph.length - 1].file_id;
-				let fileInfo = await getF(file_id);
-				if(fileInfo){
-					let file_path = fileInfo.file_path;
-					let name = `${usid}.jpg`;
-					await downloadF({ path: file_path, file_name: name });
-					const f2 = new FormData();
-					const rouletteGroup = "-1002247446123";
-					console.log('nick ', nick);
-					let suka1 = `nick=${nick}&fotolink=${name}&usid=${usid}&action=zwezda`;
-					console.log('suka1 ', suka1);
-	f2.append('chat_id', rouletteGroup);
-	f2.append('title','Подписка на ' + nick);
-	f2.append('description', 'Подписаться на уведомления о том, когда ' + nick+' будет онлайн в чат-рулетке https://rouletka.ru Уведомление придет к вам в телегу');
-	f2.append('payload', suka1);
-	f2.append('currency', 'XTR');
-	f2.append('prices', `[{"label":"Subscribe on ${nick}","amount":1}]`);
-	//f2.append('parse_mode', 'html');
-	//693967662-3076.jpg
-	let fn1 = `https://rouletka.ru/img/gold/${name}`;
-	//console.log('fn1 ', fn1);
-	f2.append('photo_url', fn1);
-	await axios.post(`https://api.telegram.org/bot${tg_api}/sendInvoice`, f2); 
-	await axios.post(`https://api.telegram.org/bot${tg_api}/sendMessage`, {
-		chat_id: grid,
-		text: 'Получилось!'
-	});
-				}
-			}else if(action == "goldi"){
-				let usid = paramStr.get('usid');
-				let nick = paramStr.get('nick');
-				let ph = callback_query.message.photo;
-				let file_id = ph[ph.length - 1].file_id;
-				let fileInfo = await getF(file_id);
-				if(fileInfo){
-					let file_path = fileInfo.file_path;
-					let name = `${usid}.jpg`;
-					await downloadF({ path: file_path, file_name: name });
-					let f3 = new FormData();
-					const rouletteGroup = "-1002247446123";
-		//			console.log('nick ', nick);
-					let suka1 = `nick=${nick}&fotolink=${name}&usid=${usid}&action=zwezda`;
-			//		console.log('suka1 ', suka1);
-					let whom = callback_query.from.id;
-	f3.append('chat_id', whom);
-	f3.append('title','Подписка на ' + nick);
-	f3.append('description', 'Подписаться на уведомления о том, когда ' + nick+' будет онлайн в чат-рулетке https://rouletka.ru Уведомление придет к вам в телегу');
-	f3.append('payload', suka1);
-	f3.append('currency', 'XTR');
-	f3.append('prices', `[{"label":"Subscribe on ${nick}","amount":1}]`);
-	//f2.append('parse_mode', 'html');
-	//693967662-3076.jpg
-	let fn1 = `https://rouletka.ru/img/gold/${name}`;
-	//console.log('fn1 ', fn1);
-	f3.append('photo_url', fn1);
-	await axios.post(`https://api.telegram.org/bot${tg_api}/sendInvoice`, f3); 
-				
-			}
-		}else if(action == "unsub"){
-			let usid = paramStr.get('usid');
-			let tgid = paramStr.get('tgid');
-			let nick = paramStr.get('nick');
-			let lang = paramStr.get('lang');
-			try{
-			await pool.query('delete from usergold where tgid=(?) and usid=(?)', [ tgid, usid ]);
-			await axios.post(`https://api.telegram.org/bot${tg_api}/sendMessage`, {
-		chat_id: tgid,
-		text: (lang=='ru'?'Вы отписались от ' + nick : 'You unsubscribed from ' + nick)
-	});
-		}catch(e){
-			//console.log(e);
-			}
-		}else if(action == "ban"){
-			let usid = paramStr.get('usid');
-			let vip = paramStr.get('ip');
-			let grund = paramStr.get('grund');
-			let nick2 = paramStr.get('nick');
-			let numb = 0;
-			if(grund == 'vual'){
-				numb = 1;
-			}else if(grund == 'wix'){
-				numb = 2;
-			}
-			try{
-				let us = await pool.query(`select * from ban where usid=(?)`, [ usid ]);
-				if(us.length > 0){
-					//found return;
-					sendTelega({ grid: grid, txt: "Уже забанили" });
-					return res.status(200).send({ message: "OK" });
-				}
-				await pool.query(`insert into ban(usid,nick,grund) values((?),(?),(?))`, [ usid, nick2, numb ]);
-				sendTelega({ grid: grid, txt: "OK, banned " + usid});
-			}catch(e){
-			//	console.log(e);
-				sendTelega({ grid: grid, txt: e.toString() });
-				// sendTelega({ grid: '887539364', txt: e.toString() });
-			}
-		}
-	}	
-	}}
-//	console.log('^^^^^^^^^^^^^^^^^^^^^^ ', pre_checkout_query );
-	if(pre_checkout_query){
-		let { invoice_payload } = pre_checkout_query;
-	//	console.log('******************** invoice_payload  ', invoice_payload );
-		if(invoice_payload){
-		const paramStr2 = new URLSearchParams(invoice_payload);
-		let action = paramStr2.get('action');
-		//console.log('**** ACTION ', action);
-		if(action == "zwezda"){
-			//console.log("ZWEZDA!");
-			let nick = paramStr2.get('nick');
-			var usid = paramStr2.get('usid');
-			var fotolink = paramStr2.get('fotolink');
-			var tgid = pre_checkout_query.from.id;
-			
-			var lang = pre_checkout_query.from.language_code;
-			//console.log('tgid language code ', tgid, ' ', lang);
-			var r6 = await pool.query('select * from usergold where usid=(?) and tgid=(?)', [ usid, tgid]);
-			//console.log('r6 ', r6);
-			if(r6.length > 0){
-		let a2 = await axios.post(`https://api.telegram.org/bot${tg_api}/answerPreCheckoutQuery`, {
-		pre_checkout_query_id: pre_checkout_query.id,
-		ok: false,
-		error_message: (lang == 'ru'?'Вы уже купили подписку на этого человека!':'You already subscribed to this user')
-	});
-	//console.log('a ', a.data);
-			}else{
-		let r7 = await axios.post(`https://api.telegram.org/bot${tg_api}/answerPreCheckoutQuery`, {
-		pre_checkout_query_id: pre_checkout_query.id,
-		ok: true,
-		
-	});
-	//console.log('r7 ', r7.data);
-	//SuccessfulPayment
-	/*
-	{update_id: 693967775,
-  message: {
-    message_id: 8873,
-    from: {
-      id: 887539364,
-      is_bot: false,
-      first_name: 'Alik',
-      username: 'Globik2',
-      language_code: 'ru'
-    },
-    chat: {
-      id: 887539364,
-      first_name: 'Alik',
-      username: 'Globik2',
-      type: 'private'
-    },
-    date: 1721763956,
-    successful_payment: {
-      currency: 'XTR',
-      total_amount: 1,
-      invoice_payload: 'nick=Asdfg&fotolink=6385.jpg&usid=6385&action=zwezda',
-      telegram_payment_charge_id: 'stxyUm1pZ7obVLCzjjxMIfBNjFcLOD79978Bmb_gdbIiYf5vx64zTzNJauzJJqu0ck3ay0_EssX98ypMJWq-LuopUQPqt_wh8vTzsROKT9tgxp0K7vLbt16NoKzNz7DZZGF',
-      provider_payment_charge_id: '887539364_1'
-    }
-  }
-}
-*/
-			}
-		}
-	}
-	}
-	if(message && message.successful_payment){
-		//console.log("SUCCESSFUL PAYMENT");
-		let payload = message.successful_payment.invoice_payload;
-		const paramStr3 = new URLSearchParams(payload);
-		const fromid = message.from.id;
-		let lang = message.from.language_code;
-		let usid = paramStr3.get('usid');
-		let fotolink = paramStr3.get('fotolink');
-		let usnick = paramStr3.get('nick')
-		/*usid MEDIUMINT NOT NULL,
-nick VARCHAR (20) NOT NULL,
-tgid MEDIUMINT NOT NULL,
-photo varchar(50) not null,
-lang varchar(3) not null
-*/ 
-		await pool.query('insert into usergold(usid,nick,tgid, photo, lang) values((?),(?),(?),(?),(?))', [ usid,usnick,fromid,fotolink,lang]);
-		await axios.post(`https://api.telegram.org/bot${tg_api}/sendMessage`, {
-		chat_id: fromid,
-		text: (lang=='ru'?'Вы подписались на ' + usnick + ' Спасибо за подписку. Теперь оповещения будут поступать на ваш телеграм':'You subscribed on ' + usnick)
-	});
-	}
-}catch(e){
-	//console.log('hier error6666 ', e);
-	await axios.post(`https://api.telegram.org/bot${tg_api}/sendMessage`, {
-		chat_id: grid,
-		text: 'Облом! ' + (e.response?JSON.stringify(e.response.data):e.toString())
-	});
-}
-	
-	
-	res.status(200).send({ message: "OK" });
-	})
-	
-	
-async function sendTelega(obj){
-	try{
-		await axios.post(`https://api.telegram.org/bot${tg_api}/sendMessage`, {
-		chat_id: obj.grid,
-		text: obj.txt
-	});
-	}catch(e){
-		//console.log(e);
-		}
-}
-app.post('/api/takeCb3', async(req, res)=>{
-	let a = (dummy3.size==0?"Nothing": [...dummy3]);
-	res.json({ message: a });
-})
 app.get('/admin', async(req,res)=>{
 	res.rendel('admin', {});
 })
-app.post('/newfucker', async(req,res)=>{
-	//console.log("***ASOME BODY *** ", req.body);
-	let  gridi = '887539364';
-	try{
-	sendTelega({grid:gridi, txt: "*** new fucker *** "+JSON.stringify(req.body) });
-}catch(e){
-	sendTelega({grid:gridi, txt: "not ok new fucker "+e});
-}
-	res.json({message:'ok'});
-})
+
 app.post('/api/register', (req, res, next)=>{
 	passport.authenticate("local-signup", (err, user, info)=>{
 		//console.log("err, user, info: ", err, user, info);
@@ -1083,74 +297,18 @@ app.post('/api/register', (req, res, next)=>{
 		});
 	})(req, res, next);
 })
-app.post('/api/setDonation', async(req, res)=>{
-	console.log("signal: ", req.body);
-	//oni(req.body.nick, " it looks like gone donation");
-	res.json({ message: "ok"});
-})
+
 app.get("/dashboard", secured, isAdmin(['admin']), async(req, res)=>{
-	let db = req.db;
-	let a;let b;
+//	let db = req.db;
+	
 	try{
-		a = await db.query('select COUNT(*) from users');
-	//console.log("a: ", a[0]['COUNT(*)'].toString());
-	b = await db.query('select COUNT(*) from processTest');
+	
 	}catch(err){
 		//console.log(err);
 	}
-	res.rendel('dashboard', { mediasoupadmin: mediasoupadmin, usercount: (a?a[0]['COUNT(*)'].toString():0), giftcount: (b?b[0]['COUNT(*)'].toString():0) });
+	res.rendel('dashboard', {  });
 })
 
-app.post('/enableVideo', async(req, res)=>{
-	let { checked } = req.body;
-	if(checked == 'yes'){
-		mediasoupadmin = 'yes';
-		res.json({info: "Вы включили чат"});
-	}else{
-		mediasoupadmin = 'no';
-		res.json({info: "Вы выключили чат"});
-	}
-})
-app.get("/api/getUsers", checkAuth, checkRole(['admin']), async(req, res)=>{
-	let db = req.db;
-	try{
-		//SELECT fields FROM table ORDER BY id DESC LIMIT 1;
-		let a = await db.query('select name,brole, createdAt from users order by id desc limit 100');
-		res.json({ content: res.compile('vUsers', { users: a })});
-	}catch(err){
-		res.status(400).send({ message: err.name });
-	}
-})
-
-app.get("/api/stun", checkAuth, checkRole(['admin']), async(req, res)=>{
-	let db = req.db;
-	try{
-		//SELECT fields FROM table ORDER BY id DESC LIMIT 1;
-		let a = null;
-		//let a = await db.query('select name,brole, createdAt from users order by id desc limit 1000');
-		res.json({ content: res.compile('stun', {})});
-	}catch(err){
-		res.status(400).send({ message: err.name });
-	}
-})
-app.post('/api/setstun', checkAuth, checkRole(['admin']), async(req, res)=>{
-	//console.log("req.body: ", req.body);
-	
-	let db = req.db;
-	try{
-		let a = JSON.stringify(req.body, null, 2);
-		let b = await pool.query('select stun from sets');
-		if(b.length > 0){
-		await db.query('update sets set stun=(?)', [ a ]);
-	}else{
-		await db.query('insert into sets(stun) values(?)', [ a ]);
-	}
-		res.json({ message: "OK, saved!" });
-	}catch(err){
-		//console.log("Error ", err);
-		res.status(400).send({ message: err.name });
-	}
-})
 
 const { OAuth2Client } = require('google-auth-library');
 const cl = new OAuth2Client();
@@ -1172,92 +330,6 @@ app.post('/checkGoogle', async(req, res)=>{
 	res.json({ error: true, message: e });
 }
 })
-const btcurl = "https://api.bitaps.com/btc/v1/";
-const mybtcaddress = "bc1qjd6sdgd23h9vknhfd2l3gt3elsw3w8v9ngpj5t";
-/* rr  {
-  invoice: 'invPd7zbVPTGJMrXTKPfiYoygJFUUUVGzut69yKrkEvDYtBfBTtYU',
-  payment_code: 'PMTvBAidjUHZPn1RxY3y8vM3CPSANXFfaaLcb75gXGTdsTs9TT16W',
-  address: '3KuCztELFSgMLCkkT3MYt7bYrPFPXdJq12',
-  domain: 'rouletka.ru',
-  domain_hash: '9a3d1ff1f6285339f79d6788f4afff1fe3e614ff',
-  confirmations: 3,
-  callback_link: 'https://rouletka.ru/btccb',
-  forwarding_address: 'bc1qjd6sdgd23h9vknhfd2l3gt3elsw3w8v9ngpj5t',
-  currency: 'BTC'
-}
-
- * 
- * 
- */ 
-app.post("/api/getInvoice", checkAuth, async(req,res)=>{
-	let { userid, inv=0 }  = req.body;
-	//console.log('body ', req.body);
-	if(!userid){
-		return res.json({error:"No userid"});
-	}
-	let db = req.db;
-	//WHERE creation_date < NOW() - INTERVAL '15' MINUTE select * from invoice WHERE crat > current_timestamp -  INTERVAL '6' MINUTE; 
-	try{
-		let su = await db.query(`select*from invoice where inv=(?) and crAt > current_timestamp -  INTERVAL '6' MINUTE`, [inv]);
-	//	console.log("****SU**** ",su);
-		if(su.length > 0){
-		//	console.log("bbbbbb ",su);
-			return res.json({ error: "Already pressed the button", status: 1 });
-		}
-	}catch(err){
-		return res.json({"error": err.toString()});
-	}
-	let d = {};
-	d.forwarding_address = mybtcaddress;
-	d.callback_link = "https://rouletka.ru/btccb";
-	d.confirmations = 3;
-	try{
-		let rr = await axios.post(btcurl+"create/payment/address", d); 
-		//console.log('rr ', rr.data);
-		sendTelega({ grid: '887539364', txt: JSON.stringify(rr.data) });
-		//console.log(rr.data.response?rr.data.responce:'');
-		await db.query(`insert into invoice(usid,inv,pc) values((?),(?),(?))`, [ userid,rr.data.invoice,rr.data.payment_code]);
-		return res.json({ message:"ok", btcad: rr.data.address, inv:rr.data.invoice });
-	}catch(err){
-		//console.log(err);
-		return res.json({error: err.toString()});
-	}
-	
-	res.json({message: "ok"});
-	
-})
-app.post('/btccb', async (req, res)=>{
-	let { invoice, code, amount,event } = req.body;
-	let db = req.db;
-	if(event == "confirmed"){
-		if(amount){}
-	try{
-		let a = await db.query(`select usid from invoice where inv=(?)`, [invoice]);
-		if(a.length > 0){
-			let b = await db.query(`update users set prem="y",mon=(?) where id=(?)`, [ Date.now(), a[0].usid ]);
-		}
-	}catch(err){
-		sendTelega({ grid: '887539364', txt: err.toString() });
-	}
-	}
-	sendTelega({ grid: '887539364', txt: amount + ' ' + event });
-//res.status(200).send({ invoice:  invoice });
-res.status(200).send(invoice)
-})
-app.post('/api/setviewdvk', async(req, res)=>{
-	//console.log('body ', req.body);
-	let { vkid } = req.body;
-	if(!vkid){
-		return res.json({message: "No vkid"});
-	}
-	let db = req.db;
-	try{
-		await db.query(`update users set entr=1 where vkid=(?)`, [ vkid ]);
-	}catch(e){
-		//console.log(e);
-	}
-	res.json({ message:"OK"});
-});
 
 
 function verifyJWT(token, secret){
@@ -1272,25 +344,12 @@ const limiter = rateLimit({
 	windowMs: 15 * 60 * 1000, //15 min
 	max:100
 })
-app.post("/faketurn", limiter, async(req, res)=>{
-	res.json({txt: 'some text'});
-})
+
 app.post("/turn", async(req,res)=>{
 	let { tok } = req.body;
 	if(!tok){
 		return res.json({ username: 'valik', password: '1234'});
 	}
-	const origin = req.get('origin');
-	if(process.env.DEVELOPMENT === 'yes'){}else{
-	if(!origin || !origin.includes('chatikon.ru')){
-		console.log('origin ', origin);
-	var gridi = '887539364';
-	
-	//sendTelega({grid:gridi, txt: origin });
-	//	return res.json({ username: 'realik', password: '1234'});
-	}
-	
-}
 	const decoded = verifyJWT(tok, jwtsecret);
 	if(!decoded){
 		return res.json({ username: 'salik', password: '1234'});
@@ -1305,26 +364,6 @@ app.get("/api/getSettings", checkAuth, checkRole(['admin']), async(req, res)=>{
 		res.json({ content: res.compile('settings', {})});
 })
 
-app.post("/api/setTestPayment" , checkAuth, checkRole(['admin']), async(req, res)=>{
-	//console.log("req.body: ", req.body);
-	let { testshopid, testshopsecret } = req.body;
-	
-	if(!testshopid || !testshopsecret){
-		return res.status(400).send({ message: "No data" });
-	}
-	let db = req.db;
-	try{
-let a = await db.query(`update sets set testshopid=(?),testshopsecret=(?)`, [ testshopid, testshopsecret ]);
-	//	console.log('a: ', a);
-		res.json({ message: "OK! Saved!" });
-	}catch(er){
-		//console.log("er: ", er);
-		res.status(400).send({ message: er.name });
-	}
-})
-app.get('/api/getTest', checkAuth, checkRole(['admin']), async(req, res)=>{
-	res.json({ content: res.compile('ytest', {})});
-})
 app.get('/getMessages', async(req,res)=>{
 	let db = req.db;
 	try{
@@ -1345,122 +384,8 @@ WHERE created_at < (
 		res.json({error:true, error: e});
 	}
 })
-app.post('/removePrizrak', async(req, res)=>{
-	let { id } = req.body;
-	if(id){
-		if(onLine.has(id)){
-			onLine.delete(id);
-		}
-	}
-	res.json({ message: 'ok' });
-})
-const fsa = require('node:fs/promises');
-app.post('/api/filesupload'/*, checkAuth*/, async(req, res)=>{
-	if(!req.files){
-		return res.status(400).send('no files were uploaded.');
-	}
-	const file = req.files.video;
-	const thumb = req.files.thumbnail
-	//console.log('file ', file, ' ', thumb);
-	//console.log('fields ', req.body);
-	const { duration, userId, username, codec } = req.body;
-	let p ="./public/img/files/"+file.name;
-	let pp ="./public/img/files/" + thumb.name;
-	try{
-	//	console.log('suka');
-	let a = await setFile(file, p);
-	//console.log('*****************a ', a);
-	let b = await setFile(thumb, pp);
-	//console.log('b ****************** ', b);
-	let c = await convertTomp({ p: a, user_id: userId, codec: codec });
-	//console.log('c ', c);
-	
-	const f = new FormData();
-		let grid = '887539364';
-		//let ru =  fs.createReadStream(c);
-		//let ru = await fucki(c);
-		let ru = await fsa.readFile(c);
-	//console.log('ru ', ru);
-let ab = await fsa.readFile(b);
-		f.append('video', new Blob([ru]));
-		f.append('chat_id', grid);
-		//if(imgdata2)
-		f.append('thumbnail', new Blob([ab]));
-		f.append('duration', duration);
-		f.append('disable_notification', false);
-		//f.append('caption', "Это я - <b>" + username + '</b> (' + userId + ') - зажигаю не по-детски в чат рулетке  на <a href="https://rouletka.ru/about">https://rouletka.ru</a>\n  Больше эротики в группе <a href="https://t.me/roulette7776">Рулетка</a>');
-		f.append('parse_mode', 'html');
-		
-		const turl = `https://api.telegram.org/bot${tg_api}/sendVideo`;
-		//const turl2 = `https://api.telegram.org/bot${tg_api}/sendVideoNote`;
-		let rr = await axios.post(turl, f); 
-		//console.log('rr ', rr.data);
-		if(rr.data.ok== true){
-			try{
-			await fsa.unlink(a);
-			await fsa.unlink(b);
-			await fsa.unlink(c);
-		}catch(err){
-			//console.log('here err ', err);
-		}
-		}
-		//let su = rr.data.result.video.file_id;
-		//const f2 = new FormData();
-		//f2.append('video_note', su);
-		//f2.append('chat_id', grid);
-		//f2.append('thumbnail', new Blob([ab]));
-		//let vu = await axios.post(turl2,f2);
-		//console.log('vv ', vu);
-	//	});
-}catch(er){
-	if(er.response){
-		
-	console.log('error ', er.response.data);}else{console.log(er);}
-}
-	res.json({ ok: true, message: "OK! Saved!" });
-})
 
-function setFile(file,p){
-	return new Promise(function(resolve, rej){
-		file.mv(p, (err)=>{
-		if(err){
-		//	console.log(err);
-			return rej(err);
-			//return res.status(500).send(err);
-		}
-		//console.log(p);
-return resolve(p);
-		//return res.send({status:"ok", path:p});
-	});
-	});
-}
-function convertTomp(obj){
-	// https://blog.addpipe/converting-webm-to-mp4-with-ffmpeg/
-	return new Promise(function(resolve, rej){
-		var du;
-		if(obj.codec == 'video/webm;codecs=h264,opus'){
-		 du = ['-y','-i',obj.p,'-c:v','copy','./public/img/files/'+ obj.user_id+'.mp4'];
-	 }else if(obj.codec == 'video/webm;codecs=vp9,opus'){
-		 du = ['-y', '-i',obj.p,'-movflags','faststart','-profile:v','high','-level','4.2','-async', '1','-vsync','1','-crf','18','./public/img/files/'+obj.user_id +'.mp4'];
-	 }else if(obj.codec == 'video/webm;codecs=vp8,opus'){
-		 du = ['-y', '-i',obj.p,'-movflags','faststart','-profile:v','high','-level','4.2','-async','1','-vsync','1','-crf','18','./public/img/files/'+obj.user_id +'.mp4'];
-	 }else{}
-		const ls = spawn('ffmpeg', du);
-		ls.stderr.on('data', data=>{
-			//console.log(data.toString())
-			});
-		ls.stdout.on('data', data=>{
-		//	console.log(data.toString())
-			});
-		ls.on('close', code=>{
-			if(code == 0){
-				 resolve('./public/img/files/'+ obj.user_id+'.mp4');
-			}else{  rej('error');}
-			ls.on('exit', code=>{console.log('child process exit ', code)
-				resolve('suka')});
-		});
-	});
-}
+
 
 function checkAuth(req, res, next){
 	if(req.isAuthenticated()){
@@ -1495,29 +420,18 @@ function isAdmin(roles){
 
 const dkey = "/etc/letsencrypt/live/chatikon.ru/privkey.pem";
 const dcert = "/etc/letsencrypt/live/chatikon.ru/fullchain.pem";
-// /etc/letsencrypt/live/rouletka.ru-0001/fullchain.pem
-//        /etc/letsencrypt/live/rouletka.ru-0001/privkey.pem
+
 const http = require('http')
-const port = 3000;//process.env.DEVELOPMENT=='yes'?3000:443;
+const port = 3000;
 var servi;
 
-//if(process.env.DEVELOPMENT == "yesi"){
+
 servi=http.createServer(app);
 servi.listen(port, () => {
  console.log(`Started on localhost:${port}`);
 })
 let serverPeer=http.createServer(app)
-//}else{
-//servi = http2
- // .createSecureServer({
- //    key: fs.readFileSync(process.env.DEVELOPMENT=="yes"?"certs/privkey.pem":dkey),
-  //   cert: fs.readFileSync(process.env.DEVELOPMENT=="yes"?"certs/fullchain.pem":dcert),maxVersion:'TLSv1.2',minVersion:'TLSv1.2',allowHTTP1:true
- //   },
-  //  app)
-  //.listen(port, ()=>{
-  //  console.log('Started on https://chatikon.ru:' + port);
- // });
-//}
+
 const ORIGINAL = "https://chatikon.ru";
 //const serverPeer = http2.createSecureServer({
  //    key: fs.readFileSync(process.env.DEVELOPMENT=="yes"?"certs/privkey.pem":dkey),
@@ -1570,18 +484,22 @@ function log (text) {
 		},
  1000 * 60
  );
-
+  const isdev=(process.env.DEVELOPMENT==="yes"?true:false);
+  const randomVal = [123,143,155];
+  function getRandom(){
+	  if(isdev) return 0;
+	  if(!randomVal) return 1;
+	  let a = randomVal[Math.floor(Math.random() * randomVal.length)];
+	  return a;
+  }
+  
+  
 	function heartbeat() {
   this.isAlive = true;
 	}
 
 var janusonline = new Map();
 
- ev.on(  'donationalerts', function(data){
-	//console.log('data ', data);
-	
-	//broadcast_janusDon(data);
-})
 	wsServer.on('connection', async function (socket, req) {
 	socket.isAlive = true;
   socket.on("pong", heartbeat);
@@ -1594,7 +512,7 @@ var janusonline = new Map();
   const ip = req.socket.remoteAddress;
   
 	 let ni = getJanusCount();
-	if(check_fakes(req.url)) broadcast_janus_fake({ type: "fake", subtype: "januscount", count: ni });
+	if(check_fakes(req.url)) broadcast_janus_fake({ type: "fake", subtype: "januscount", count: Number(ni) + Number(getRandom()) });
   
   const re = /([0-9]{1,3}[\.]){3}[0-9]{1,3}/;
 	if(process.env.DEVELOPMENT == "yes"){
@@ -1617,7 +535,7 @@ console.log(e)
 }
   socket.id = obid();
   wsend(socket, { type: 'welcome', socketid: socket.id });
-  broadcasti({ type: 'online', online: wsServer.clients.size })
+  broadcasti({ type: 'online', online: Number(wsServer.clients.size) + Number(getRandom()) })
   if(janusonline.size !=0)broadcast_gesamt({type:"janus", who: [...janusonline ], subtype: "all"});
   
  
@@ -1657,9 +575,7 @@ console.log(e)
         case "helloServer":
         socket.userId = msg.userId;
         socket.nick = msg.nick;
-        socket.isLogged = msg.logged;
-        socket.lang = msg.LANG;
-        socket.isprem = msg.isprem;
+       
         
         wsend(socket, { type: "helloServer", socketId: socket.id });
         break
@@ -1685,11 +601,11 @@ console.log(e)
   socket.on('close', (code, reason) => {
 	 // console.log("websocket closed");
 	  clearTimeout(this.pingTimeout);
-    broadcasti({ type: 'online', online: wsServer.clients.size })
+    broadcasti({ type: 'online', online: Number(wsServer.clients.size) + Number(getRandom()) })
    janusclose(socket);
    if(check_fakes(socket.burl)){
 	let ni = getJanusCount();
-	broadcast_janus_fake({ type: "fake", subtype: "januscount", count: ni });
+	broadcast_janus_fake({ type: "fake", subtype: "januscount", count: Number(ni)+Number(getRandom()) });
 }
     })
 })
@@ -1807,20 +723,6 @@ function deleteConnection(id){
 	}
 }
 
-function setIp(ws, ip){
-	const re = /([0-9]{1,3}[\.]){3}[0-9]{1,3}/;
-	if(process.env.DEVELOPMENT == "yes"){
-	let r3 = "78.81.155.17";	
-	ws.vip = r3;
-	wsend(ws, { type: "vip", vip: ws.vip })
-	}else{
-let a = ip.match(re);
-let r = a[0];
-//console.log("IP: ", r)
-ws.vip = r;
-wsend(ws, { type: "vip", vip: ws.vip })
-}
-}
 function handleJanus(socket, msg, WebSocket, wsServer, pool){
 	if(msg.subtype  == "owner"){
 		socket.owner = true;
@@ -1918,14 +820,7 @@ function broadcast_gesamt(obj){
 	}
 	}
 }
-/*
-function clear_roomid(streamid){
-	for (let el of wsServer.clients) {
-		if(el.streamid === streamid){
-			el.streamid = 0;
-		}
-	}
-}*/
+
 function broadcast_room(obj){
 	//console.log("broadcast room ",obj);
 	for (let el of wsServer.clients) {
@@ -1942,383 +837,3 @@ function broadcast_streamid(obj){
 			wsend(el,obj);
 		}}
 		}
-
-const { ApiClient } = require('@donation-alerts/api');
-const { CentrifugoClient } = require('@donation-alerts/events');
-const { v4: uuidv4 } = require('uuid');
-const { RefreshingAuthProvider } = require('@donation-alerts/auth');
-
-
-// temporary-auth.js
-
-
-//const crypto = require('crypto');
-
-
-
-// Твои данные из приложения
-const CLIENT_ID = '17624';
-const CLIENT_SECRET = 'e0mjT1cwCfsgBQqS2s4CFG6Ssh8HlJqhBsszCfd9';
-const REDIRECT_URI = 'http://localhost:3000/callback';
-
-app.get('/getToken', (req, res) => {
-  const state = crypto.randomBytes(16).toString('hex');
-  const authUrl = `https://www.donationalerts.com/oauth/authorize?` +
-    `client_id=${CLIENT_ID}&` +
-    `redirect_uri=${REDIRECT_URI}&` +
-    `response_type=code&` +
-    `scope=oauth-user-show oauth-donation-index oauth-donation-subscribe&` +
-    `state=${state}`;
-  
-  res.redirect(authUrl);
-});
-
-app.get('/callback', async (req, res) => {
-  const { code } = req.query;
-  
-  try {
-    const tokenResponse = await axios.post('https://www.donationalerts.com/oauth/token', 
-      new URLSearchParams({
-        grant_type: 'authorization_code',
-        client_id: CLIENT_ID,
-        client_secret: CLIENT_SECRET,
-        code: code,
-        redirect_uri: REDIRECT_URI
-      }), {
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
-      }
-    );
-    
-    const { access_token, refresh_token, expires_in } = tokenResponse.data;
-    
-    // Получаем свой user_id
-    const userResponse = await axios.get('https://www.donationalerts.com/api/v1/user/oauth', {
-      headers: { 'Authorization': `Bearer ${access_token}` }
-    });
-    
-    const userId = userResponse.data.data.id;
-    
-    console.log('\n🔥 СОХРАНИ ЭТИ ДАННЫЕ В БАЗУ:');
-    console.log('--------------------------------');
-    console.log(`User ID: ${userId}`);
-    console.log(`Access Token: ${access_token}`);
-    console.log(`Refresh Token: ${refresh_token}`);
-    console.log(`Expires In: ${expires_in} секунд`);
-    console.log('--------------------------------\n');
-    
-    res.send('✅ Токены получены! Скопируй их из консоли.');
-    
-  } catch (error) {
-    console.error('Ошибка:', error.response?.data || error.message);
-    res.send('❌ Ошибка. Смотри консоль.');
-  }
-});
-
-
-
-// db.js
-
-
-
-class TokenStorage {
-  // Сохранить или обновить токены пользователя
-  async saveUserTokens(daUserId, tokenData) {
-    let conn;
-    try {
-    //  conn = await pool.getConnection();
-      
-      const {
-        accessToken,
-        refreshToken,
-        expiresIn,
-        obtainmentTimestamp,
-        scopes = []
-      } = tokenData;
-
-      // Преобразуем массив scopes в строку через запятую
-      const scopesString = Array.isArray(scopes) ? scopes.join(',') : scopes;
-
-      const result = await pool.query(
-        `INSERT INTO donationalerts 
-         (da_user_id, access_token, refresh_token, expires_in, obtainment_timestamp, scopes) 
-         VALUES (?, ?, ?, ?, ?, ?)
-         ON DUPLICATE KEY UPDATE
-         access_token = VALUES(access_token),
-         refresh_token = VALUES(refresh_token),
-         expires_in = VALUES(expires_in),
-         obtainment_timestamp = VALUES(obtainment_timestamp),
-         scopes = VALUES(scopes)`,
-        [
-          daUserId,
-          accessToken,
-          refreshToken,
-          expiresIn,
-          obtainmentTimestamp,
-          scopesString
-        ]
-      );
-      
-      console.log(`✅ Токены для пользователя ${daUserId} сохранены в MariaDB`);
-      return result;
-      
-    } catch (error) {
-      console.error('❌ Ошибка сохранения токенов:', error);
-    //  throw error;
-    } finally {
-     // if (conn) conn.release(); // Всегда освобождаем соединение
-    }
-  }
-
-  // Получить токены пользователя
-  async getUserTokens(daUserId) {
-    let conn;
-    try {
-    //  conn = await pool.getConnection();
-      
-      const rows = await pool.query(
-        'SELECT * FROM donationalerts WHERE da_user_id = ?',
-        [daUserId]
-      );
-      
-      if (rows.length === 0) {
-        return null;
-      }
-      
-      const user = rows[0];
-      
-      // Преобразуем строку scopes обратно в массив
-      if (user.scopes) {
-        user.scopes = user.scopes.split(',').filter(s => s.trim());
-      }
-      
-      return {
-        accessToken: user.access_token,
-        refreshToken: user.refresh_token,
-        expiresIn: user.expires_in,
-        obtainmentTimestamp: user.obtainment_timestamp,
-        scopes: user.scopes || []
-      };
-      
-    } catch (error) {
-      console.error('❌ Ошибка получения токенов:', error);
-     // throw error;
-    } finally {
-     // if (conn) conn.release();
-    }
-  }
-
-  // Получить всех пользователей (если нужно)
-  async getAllUsers() {
-    let conn;
-    try {
-     // conn = await pool.getConnection();
-      const rows = await pool.query('SELECT da_user_id FROM donationalerts');
-      return rows.map(row => row.da_user_id);
-    } catch (error) {
-      console.error('❌ Ошибка получения пользователей:', error);
-      throw error;
-    } finally {
-     // if (conn) conn.release();
-    }
-  }
-
-  // Удалить пользователя (если нужно отозвать доступ)
-  async deleteUser(daUserId) {
-    let conn;
-    try {
-     // conn = await pool.getConnection();
-      await pool.query('DELETE FROM donationalerts WHERE da_user_id = ?', [daUserId]);
-      console.log(`🗑️ Пользователь ${daUserId} удален`);
-    } catch (error) {
-      console.error('❌ Ошибка удаления пользователя:', error);
-      //throw error;
-    } finally {
-      //if (conn) conn.release();
-    }
-  }
-}
-
-var tokenStorage = new TokenStorage();
-// auth.js
-
-//const tokenStorage = require('./db');
-
-const authProvider = new RefreshingAuthProvider({
-  clientId: 17624, //process.env.CLIENT_ID,
-  clientSecret: 'e0mjT1cwCfsgBQqS2s4CFG6Ssh8HlJqhBsszCfd9',//process.env.CLIENT_SECRET,
-  redirectUri: 'https://localhost:3000/callback', //process.env.REDIRECT_URI,
-  scopes: ['oauth-user-show', 'oauth-donation-index', 'oauth-donation-subscribe']
-});
-
-// 🔥 Критически важно: сохраняем токены при каждом обновлении
-authProvider.onRefresh(async (userId, token) => {
-  console.log(`🔄 Токен для пользователя ${userId} был обновлен, сохраняем в MariaDB`);
-  
-  await tokenStorage.saveUserTokens(userId, {
-    accessToken: token.accessToken,
-    refreshToken: token.refreshToken,
-    expiresIn: token.expiresIn,
-    obtainmentTimestamp: token.obtainmentTimestamp,
-    scopes: token.scopes
-  });
-});
-
-// Функция для добавления пользователя после OAuth
-async function addUserAfterOAuth(daUserId, tokenData) {
-  // Сохраняем в authProvider (в память)
-  authProvider.addUser(daUserId, {
-    accessToken: tokenData.accessToken,
-    refreshToken: tokenData.refreshToken,
-    expiresIn: tokenData.expiresIn,
-    obtainmentTimestamp: tokenData.obtainmentTimestamp,
-    scopes: tokenData.scopes
-  });
-  
-  // Сохраняем в MariaDB
-  await tokenStorage.saveUserTokens(daUserId, tokenData);
-  
-  return authProvider;
-}
-
-// Функция для загрузки всех пользователей при старте сервера
-async function loadUsersFromDB() {
-  try {
-    const userIds = await tokenStorage.getAllUsers();
-    
-    for (const daUserId of userIds) {
-      const tokenData = await tokenStorage.getUserTokens(daUserId);
-      if (tokenData) {
-        // Добавляем пользователя в authProvider
-        authProvider.addUser(daUserId, {
-          accessToken: tokenData.accessToken,
-          refreshToken: tokenData.refreshToken,
-          expiresIn: tokenData.expiresIn,
-          obtainmentTimestamp: tokenData.obtainmentTimestamp,
-          scopes: tokenData.scopes
-        });
-        console.log(`👤 Пользователь ${daUserId} загружен из MariaDB`);
-      }
-    }
-  } catch (error) {
-    console.error('❌ Ошибка загрузки пользователей из БД:', error);
-  }
-}
-
-// Автоматически загружаем пользователей при импорте модуля
-loadUsersFromDB();
-
-//module.exports = { authProvider, addUserAfterOAuth, loadUsersFromDB };
-// callback.js (эндпоинт /callback)
-//const { authProvider, addUserAfterOAuth } = require('./auth');
-//const tokenStorage = require('./db');
-
-app.get('/callback333', async (req, res) => {
-	console.log('hier soll callback donationalerts' , req.user?req.user.id:'no id');
-  const { code } = req.query;
-  
-  try {
-    // Обмениваем код на токен и сразу добавляем пользователя
-    const tokenWithUser = await authProvider.addUserForCode(code, [
-      'oauth-user-show', 
-      'oauth-donation-index', 
-      'oauth-donation-subscribe'
-    ]);
-    
-    console.log('✅ Получены токены для пользователя:', tokenWithUser.userId);
-    
-    // Сохраняем в MariaDB
-    await tokenStorage.saveUserTokens(tokenWithUser.userId, {
-      accessToken: tokenWithUser.accessToken,
-      refreshToken: tokenWithUser.refreshToken,
-      expiresIn: tokenWithUser.expiresIn,
-      obtainmentTimestamp: tokenWithUser.obtainmentTimestamp,
-      scopes: tokenWithUser.scopes
-    });const { ApiClient } = require('@donation-alerts/api');
-const { CentrifugoClient } = require('@donation-alerts/events');
-const { v4: uuidv4 } = require('uuid');
-    
-    res.send('✅ Авторизация успешна! Токены сохранены в MariaDB.');
-  } catch (error) {
-    console.error('❌ Ошибка:', error);
-    res.status(500).send('Ошибка авторизации');
-  }
-});
-
-app.post('/api/create-payment', async (req, res) => {
-  const { username, amount, message } = req.body;
-  
-  try {
-    // Получаем токен из БД (предположим, у нас один пользователь - стример)
-    const userTokens = await tokenStorage.getUserTokens(YOUR_DA_USER_ID);
-    
-    if (!userTokens) {
-      return res.status(401).json({ error: 'Пользователь не авторизован' });
-    }
-    
-    // Создаем платеж через DonationAlerts API
-    const response = await axios.post(
-      'https://www.donationalerts.com/api/v1/payments/create',
-      {
-        amount: amount,
-        currency: 'RUB',
-        description: 'Донат на стриме',
-        custom: { 
-          username: username || 'Аноним',
-          message: message || '',
-          goal_id: 'new_triko_2026'
-        },
-        redirect_url: 'http://localhost:3000/success',
-        webhook_url: 'http://localhost:3000/api/donation-webhook'
-      },
-      {
-        headers: {
-          'Authorization': `Bearer ${userTokens.accessToken}`,
-          'Content-Type': 'application/json'
-           }
-      }
-    );
-    
-    res.json({ payment_url: response.data.payment_url });
-    
-  } catch (error) {
-    console.error('❌ Ошибка создания платежа:', error);
-    res.status(500).json({ error: 'Ошибка создания платежа' });
-  }
-});
-
-// Запуск WebSocket слушателя донатов
-async function startDonationListener() {
-	return;
-  const apiClient = new ApiClient({ authProvider });
-  
-  // Получаем токен для подключения к WebSocket
-  const connectionToken = await apiClient.users.getSocketConnectionToken(YOUR_DA_USER_ID);
-  const clientId = uuidv4();
-  
-  // Подписываемся на канал донатов
-  const donationChannel = await apiClient.centrifugo.subscribeUserToDonationAlertEvents(
-    YOUR_DA_USER_ID, 
-    clientId
-  );
-  
-  const centrifugoClient = new CentrifugoClient({
-    url: 'wss://centrifugo.donationalerts.com/connection/websocket',
-    token: connectionToken
-     });
-  
-  centrifugoClient.subscribe(donationChannel.channel, (ctx) => {
-    const donation = ctx.data.data;
-    console.log('🎉 Получен донат:', donation);
-    
-    // Здесь рассылаешь своим клиентам через WebSocket
-    // wsServer.broadcastDonation(donation);
-    
-  }, { token: donationChannel.token });
-  
-  centrifugoClient.connect();
-}
- startDonationListener().catch('er don list ', console.error);
-app.post('/api/donation-webhook', async(req,res)=>{
-	console.log('hook ', req.body);
-	res.send('ok');
-})

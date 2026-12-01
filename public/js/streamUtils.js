@@ -111,7 +111,10 @@ function on_msg(d){
 	}else if(d.type === 'fake'){
 		if(d.subtype == 'januscount'){
 //alert(1);
-			spanViews.textContent = d.count;
+         try{
+        
+           spanViews.textContent = d.count;
+	   }catch(e){}
 		}
 	}else{}
 }

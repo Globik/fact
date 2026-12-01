@@ -1,10 +1,11 @@
+const is_wallet = false;
 const  footer=function(n){
 	return `<footer id="myfooter">
-  © 2026 Chatikon — живые стримы и крипто-донаты
+  © 2026 Chatikon — живые стримы и браузерные игры
   <div class="contacts-wrapper">
   <a href="/games">Игры</a>
-  <a href="/wallet">Криптокошелек</a>
-  <a href="/developers">Разработчикам</a>
+ ${is_wallet?` <a href="/wallet">Криптокошелек</a>
+  <a href="/developers">Разработчикам</a>`:''}
   </div>
 <div class="contacts-wrapper">
   <!-- Email -->

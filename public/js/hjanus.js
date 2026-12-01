@@ -9,7 +9,7 @@ if (window.location.protocol === "https:") {
 } else {
   new_uri = "ws:";
 }
-function L(){ return Lang.value; }
+
 function wsend(obj){
 	if(!sock) return;
 	let d;
@@ -19,13 +19,7 @@ function wsend(obj){
 		if(sock.readyState == WebSocket.OPEN)sock.send(d);
 	}catch(e){}
 }
-function Login(){
-	if(isLogin.value == 'true'){
-		return true;
-	}else{
-		return false;
-	}
-}
+
 function get_socket() {
 if(!sock) sock = new  WebSocket(new_uri + "//" + loc3 + "/gesamt");
 //sock=new WebSocket("wss://rouletka.ru/gesamt")
@@ -33,7 +27,7 @@ if(!sock) sock = new  WebSocket(new_uri + "//" + loc3 + "/gesamt");
   sock.onopen = function () {
 	 console.log("websocket opened");
 	// heartbeat();
-	 wsend({ type: "helloServer", userId: gid("userId").value?gid("userId").value:'anon', isprem: Prem.value, nick: userName.value, logged:  Login()?"yes":"no", LANG: 'L' });
+	 wsend({ type: "helloServer", userId: gid("userId").value?gid("userId").value:'anon', nick: userName.value });
 	 
   };
   sock.onerror = function (e) {

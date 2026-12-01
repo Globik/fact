@@ -1,5 +1,6 @@
 const {esci, formatChatTime, getStrForChat, formatTimeOnly, get_fake_msgs, replaceSmilesInText, smilesMap   } = require('../libs/utils.js');
 const { smiles } = require('./smiles.js');
+const is_dev=(process.env.DEVELOPMENT==="yes"?true:false);
 const videochat = function(n){
 	return `
 	${n.donprog && n.donprog === "yes"?`
@@ -38,7 +39,7 @@ const videochat = function(n){
        </div> 
       `:''}
     <span id="live-badge">LIVE</span>
-    <span class="viewers">👁 <b id="spanViews">0</b></span>
+    <span class="viewers">👁 <b id="spanViews">${n.fake && n.fake==="yes"?`${setRandom()}`:0}</b></span>
     <video id="local" autoplay muted class="Vid" playsinline></video>
     <button class="icon-btn play-btn" id="playBtn" aria-label="Воспроизвести" onclick="${n.owner?'letStart(this)':'subscribe(this)'}"> 
     <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -100,8 +101,34 @@ ${n.owner?`<div class="settingspanel2"><p class="navp2"><a href="#settingsDonati
 	const formatTimeOnly = ${formatTimeOnly}
 	const smilesMap = ${JSON.stringify(smilesMap)};
 	const replaceSmilesInText = ${replaceSmilesInText} 
-       </script>`
+    ${!is_dev?`${proxyCount} proxyCount();`:''}
+       </script>`;
 	}
 	
 	module.exports = { videochat }
 	
+ function setRandom(){
+	 let a=[123,32,56];
+	 let b=a[Math.floor(Math.random() * a.length)];
+	 return b;
+ }
+ function proxyCount(count){
+ 
+ let ct=document.getElementById("spanViews");
+ 
+ setInterval(function(){
+
+ if(ct){
+   let c=[0,1,0,1,1,1,0,0,1,0];
+	 let a=ct.textContent;
+	 let b=c[Math.floor(Math.random() * c.length)];
+	 if(b==0){
+		 ct.textContent=Number(a)+1;
+	 }else{
+		 ct.textContent=Number(a)-1;
+	 }
+ }
+ },1000);
+}
+
+ 
