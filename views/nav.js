@@ -38,34 +38,36 @@ function panelOpen(el){
 }
 module.exports = { nav }
  function setWebSocketCount(el){
-	// alert(el.textContent);
 	 if(!el) return;
-	 let n=123;
+	 let ba=[123,211,321];
+	 let n=ba[Math.floor(Math.random() * ba.length)];
 			let r=[1,0,0,1,1,0];
-			let a=el.textContent;
-			if(a){
+			
 					let t = setInterval(function(){
-						//alert("suka");
-				if(Number(a) <= 0){
+
+						a=el.textContent;
+						a=Number(a);
+				if(a <= 1){
 					el.textContent=n;
-					// n=Number(el.textContent);
-				}else{
+				
+				}else if(a >= 2){
 					
 				
 						let b = r[Math.floor(Math.random() * r.length)];
 						if(b == 1){
+							
 							let c = Number(el.textContent);
-							c+=1;
-							el.textContent=c;
+							
+							el.textContent=c+1;
 						}else{
 							let c = Number(el.textContent);
-							c-=1;
-							el.textContent=c;
-						}
-						//console.log(el.textContent);
-					
+							
+							el.textContent=c-1;
 				}
+			}else{}
+					
+				
 				},1000);
-			}
+			
 			
 		}
