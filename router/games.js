@@ -21,6 +21,7 @@ const map = new Map();
 		res.rendel('ar',{});
 	})
 	app.get('/rouletka',async(req,res)=>{
+		sendmessage({format:"html", txt: "Jemand in rouletka" });
 		res.rendel('chatrul',{});
 	})
 	}
