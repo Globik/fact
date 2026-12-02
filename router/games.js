@@ -20,5 +20,8 @@ const map = new Map();
 	app.get('/ar', async (req,res)=>{
 		res.rendel('ar',{});
 	})
+	app.get('/rouletka',async(req,res)=>{
+		res.rendel('chatrul',{});
+	})
 	}
 	module.exports = games;
