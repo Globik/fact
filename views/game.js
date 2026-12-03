@@ -11,6 +11,7 @@ const {ya_script,ya_adv}=require('./ya_adv.js');
     <meta charset="utf-8">
     <title>${n.gamename?n.gamename:'Game'}</title>
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    
     <meta itemprop="description" content="${n.gamename?n.gamename:'Game'}">
    <link rel="icon" href="/favicon.ico">
    <script src="/js/globalik.js"></script>
