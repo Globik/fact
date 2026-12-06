@@ -11,7 +11,7 @@ const developers = function(n){
    <script>
    var sock2=null;
    function get_socketi() {
-	if(!sock2) sock2 = new  WebSocket("wss//rouletka.ru/ws");
+	if(!sock2) sock2 = new  WebSocket("wss://rouletka.ru/ws");
 	sock2.onopen = function () {
 	 console.log("websocket opened");
 	 sock2.send(JSON.stringify({type:"search"}));
