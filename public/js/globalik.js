@@ -216,17 +216,11 @@ return e_g+'-'+f_g+'-'+g_g+' '+h_g+':'+i_g;
 
 //var fg='2020-11-25T14:11:43.281Z';
 //alert(fg+'\n'+g_data(fg));
-
-function mach_click(el){
-var cid=el.getAttribute('data-cid');
-if(!cid)return;
-var d88={};
-d88.id=cid;
-vax("post", "/api/click_reklama", d88, on_click_reklama, on_click_reklama_err, null, false);	
+async function probaD(){
+try{
+	await fetch('/probaD', {method: "POST", headers: {"Content-Type": "application/json"},body:JSON.stringify({txt:window.location.href})});
+}catch(e){
+	console.error(e);
 }
-function on_click_reklama(l){
-console.log(l.info);	
-}
-function on_click_reklama_err(l){
-	console.error(l);
-	}
+ }
+ probaD();

@@ -3,7 +3,7 @@
 
 //const { footer } = require('./footer.js')
 //const { warnig } = require('./warnig.js');
-//const { mheader } = require('./mheader.js');
+const { backBar } = require('./backBar.js');
 const { ya_metric,ya_noscript } = require('./ya_metric.js');
 //const {ya_script,ya_adv}=require('./ya_adv.js');
 
@@ -45,12 +45,13 @@ return `
   <div class="mymain">
   
 <main class="pagemain">
-<output id="out"></output>
+<!-- ${backBar({back:'/',abs:true})} -->
+<output id="out" style="display:none;"></output>
  <iframe onerror="someEri(this);" src="https://rouletka.ru/ru"  allow="camera https://rouletka.ru/ru; microphone https://rouletka.ru/ru" sandbox="allow-scripts allow-same-origin" ></iframe>
 </main>
 
 </div>
-<script>function someEri(el){el.remove();out.textContent="Service temporarily does not work sorry.";}</script>
+<script>function someEri(el){el.remove();out.textContent="Service temporarily does not work sorry.";out.style.display="block";}</script>
        </body>
 </html>`;
 }

@@ -17,7 +17,7 @@
 	});
 	window.addEventListener("beforeunload", async function(ev){
 		//alert(1);
-	doleave();
+	doleave(true);
 	 });
 
 	function handleFakeVideo(el,n){
@@ -71,8 +71,9 @@ function letUnsubscribe(el){
 		unsubscribe(el);
 	}
 }
- function endSession(){
-	 doleave();
+ function endSession(d){
+	 console.log("data ", d);
+	 doleave(true);
  }
 function unsubscribe(el){
 	if(!sfutest)return;
@@ -271,16 +272,17 @@ function unsubscribe(el){
                 
 							  }
 							  if(msg.videoroom === 'event'&& msg.left === 'ok'){
-								  note({ content: "Offline", type: "warn", time: 5 });
+								  console.log("left");
+								 // note({ content: "Offline", type: "warn", time: 5 });
 								  if (local) {
 									  
         local.srcObject = null;
-        local.poster = "";
+        //local.poster = "";
     }
 							  }
 					  },
 					  pluginHandle.oncleanup = function(){
-						  window.location.href = "/"
+						  //window.location.href = "/"
 						 // note({content:'clean',type:'info',time:5});
 						  }
             },
@@ -302,8 +304,18 @@ function unsubscribe(el){
     });
 	}
 
-	function doleave(){
+	function doleave(bool){
+		console.log('sfutest ',sfutest.detached);
+		
+		if(bool){
+			console.log("detach");
+			sfutest.detach();
+			window.location.href="/";
+		}else{
+			console.log("leave");
 	fsend({ request:"leave" });
+
+}
 	}
 function donateFake(){
 	

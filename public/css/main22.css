@@ -332,6 +332,58 @@ input[type=submit].puls,button.puls,div.puls,form.puls {
 	margin-top:5px;
 	margin-bottom:5px;
 }
+
+.back-bar {
+  display: flex;
+  justify-content: flex-start; /* прижимает стрелку влево */
+  align-items: center;
+  padding: 6px 6px;
+  position:relative;
+}
+.back-bar::after{
+	position:absolute;
+	color:#c2df61;
+	cursor:pointer;
+	top:0.3rem;
+	left:2.1rem;
+	font-weight:bold;
+	font-size:1rem;
+	content:"back";
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #84e454;                 /* цвет стрелки */
+  text-decoration: none;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+.back-link:hover {
+  background-color: #f0f0f0;   /* подсветка при наведении */
+  color: #000;
+}
+
+.back-link:focus-visible {     /* доступность с клавиатуры */
+  outline: 2px solid #4a90e2;
+  outline-offset: 2px;
+}
+
+.back-link svg {
+  display: block;              /* убирает лишний отступ снизу */
+  width: 24px;
+  height: 24px;
+}
+
+
+
+
+
+
+
 @media screen and (max-width: 452px) and (orientation: portrait){
 	
 	#infooutput{

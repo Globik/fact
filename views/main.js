@@ -11,7 +11,7 @@ const {seold }=require('./seold.js');
 const main=function(n){
 return `
  <!DOCTYPE html>
-<html lang="${n.lang}">
+<html lang="${n.ln?n.ln:'ru'}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
@@ -52,7 +52,6 @@ ${ya_adv()}</head><body>
     <input type="hidden" id="userName" value="${n.user?n.user.name:'anon'}">
     <input type="hidden" id="Brole" value="${n.user?n.user.brole:'non'}"/>
    <input type="hidden" id="TOK" value="${n.tok}" />
-   <input type="hidden" id="sess" value="${n.sess?n.sess:'no'}" />
     <script>const DEVELOPMENT = "${process.env.DEVELOPMENT === "yes"?"yes":"no"}";</script>
  ${nav(n)}
  ${mheader(n)}

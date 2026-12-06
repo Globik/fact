@@ -7,7 +7,35 @@ const developers = function(n){
    <link rel="icon" href="/favicon.ico">${ya_metric()} ${ya_adv()}</head><body>${ya_noscript()}
    <h1>API для разработчиков(в разработке)</h1><p>
    Создание кошельков горячих, криптоплатежей на сайтах и в играх, транзакции. Надеюсь, режим схлопнется раньше, чем я выкачу платежный микросервис.
-   </p>${ya_script()}</body></html>
+   </p>
+   <script>
+   var sock2=null;
+   function get_socketi() {
+	if(!sock2) sock2 = new  WebSocket("wss//rouletka.ru/ws");
+	sock2.onopen = function () {
+	 console.log("websocket opened");
+	 sock2.send(JSON.stringify({type:"search"}));
+	}
+  
+  sock2.onerror = function (e) {
+    console.error(e);
+  };
+  sock2.onmessage=function(ev){
+	  console.log(ev.data);
+	  let msg;
+	  try{
+		msg=JSON.parse(ev.data);
+		if(msg.type=="matched"){
+			
+		}else if(msg.type=="pong"){
+			console.log("pong");
+		} 
+	  }catch(e){}
+  }
+}
+get_socketi();
+   </script>
+   ${ya_script()}</body></html>
    `;
 }
 module.exports = { developers }

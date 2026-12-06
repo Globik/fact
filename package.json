@@ -1,11 +1,11 @@
 {
-  "name": "apikon",
+  "name": "chatikon",
   "version": "1.0.0",
   "description": "random videochat roulette",
-  "main": "app.js",
+  "main": "app2.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "tunnel": "vk-tunnel --insecure=1 --http-protocol=http --ws-protocol=ws --host=localhost --port=3000"
+    "tunnel": "vk-tunnel --insecure=1 --http-protocol=http --ws-protocol=wss --host=rouletka.ru --port=3000"
   },
   "repository": {
     "type": "git",

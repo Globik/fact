@@ -7,7 +7,7 @@ const { warnig } = require('./warnig.js');
 const { footer } = require('./footer.js');
 const { mheader } = require('./mheader.js');
 const { settingsDonation } = require('./settingsDonation.js');
-
+const {backBar}=require('./backBar.js');
 
 
 
@@ -17,7 +17,7 @@ let s= function(n){
 	const { lang , buser, user } = n;
 //	console.log('da user ', n);
 	return ` <!DOCTYPE html>
-<html lang="ru">
+<html lang="${n.ln?n.ln:'ru'}">
   <head>
     <meta charset="utf-8">
     <title>Stream</title>
@@ -45,8 +45,8 @@ let s= function(n){
 		<div class="mymain">
 		${ya_noscript()}
 		${nav(n)}
-		<!-- ${warnig(n)} -->
-		${mheader(n)}
+		${backBar({back:'/'})}
+		
 		<main class="pagemain">
 		<input type="hidden" id="owner" value="${n.owner?'true':'false'}">
 		<input type="hidden" id="roomid" value="${n.roomid?n.roomid:0}">
@@ -54,7 +54,6 @@ let s= function(n){
 		<input type="hidden" id="username" value="${n.user?n.user.name:'anon'}">
 		<input type="hidden" id="streamId" value="${n.streamid?n.streamid:'0'}">
 		<input type="hidden" id="TOK" value="${n.tok}" />
-		<input type="hidden" id="sess" value="${n.sess?n.sess:'no'}" />
 	
 	
 		${videochat(n)}

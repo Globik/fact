@@ -47,7 +47,7 @@ router.get('/:id/:streamid', async(req, res)=>{
 	if(req.params.streamid === "no"){
 		return res.redirect('/');
 	}
-	sendmessage({format:"html", txt: "Jemand sieht translation"});
+	//sendmessage({format:"html", txt: "Jemand sieht translation"});
 	//console.log('user ', req.user);
 	let usid = Number(req.params.id);
 	let db = req.db;
@@ -66,14 +66,15 @@ router.get('/:id/:streamid', async(req, res)=>{
 	}
 	let token = createJWT({ mama: shortid()}, jwtsecret );
 	//botMessage('on streaming');
-	res.rendel('streami',{ sess: (req.user?req.user.id:req.session.suka),tok: token, owner:owner, lang: 'ru' , userid:req.params.id, 
+	res.rendel('streami',{tok: token, owner:owner, lang: 'ru' , userid:req.params.id, 
 		streamid: req.params.streamid ,user:req.user, fake_msgs,donprog, donalert, nick, fake });
 })
 
 
 router.get('/:id', async(req, res)=>{
-	sendmessage({format:"html", txt: "Jemand will Stream"});
-	//console.log('params ', req.params.id, ' ', req.session.suka);
+	//sendmessage({format:"html", txt: "Jemand will Stream"});
+	
+//	console.log('params ', req.params.id, ' suka ', req.session.suka);
 	let owner = false;
 	
 	let usid = Number(req.params.id);

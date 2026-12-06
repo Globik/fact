@@ -20,9 +20,8 @@ const jwtsecret = "igaanegoposchte";
 const render = require('./libs/render.js');
 const shortid = require('shortid');
 const admin = require('./router/admin.js');
-const donationalerts = require('./router/donationalerts.js');
-const { ev }=require('./router/donationalerts.js')
-const pay = require('./router/pay.js');
+
+
 const stream = require('./router/stream.js');
 const wallet = require('./router/wallet.js');
 const games = require('./router/games.js');
@@ -85,11 +84,15 @@ app.use(passport.initialize());
 app.use(passport.session());
 app.use(async(req, res, next)=>{
 	req.app.locals.user = req.user;
-	var isln = req.get('Accept-Language');
-	var langstr = (isln&&isln.includes('ru')? 'ru':isln&&isln.includes('zh')?'zh': 'en');
-	//console.log('langstr ',req.get('Accept-Language') );
+	let isln = req.get('Accept-Language');
+	let langstr = (isln&&isln.includes('ru')? 'ru':isln&&isln.includes('zh')?'zh': 'en');
+	//console.log('langstr ',langstr);
   req.app.locals.ln =  langstr;
-	
+  let sess = getShortTimeId();
+  if(!req.session.suka){
+	  req.session.suka = sess;
+  }
+	  req.app.locals.sess = (req.user?req.user.id:req.session.suka);
 		next();
 	})
 
@@ -100,8 +103,8 @@ app.use((req, res, next)=>{
 
 app.use('/admin', admin);
 app.use('/stream', stream);
-app.use('/pay', pay);
-app.use('/donationalerts', donationalerts.router);
+
+
 
  wallet(app);
  games(app);
@@ -147,10 +150,8 @@ app.get("/", async(req, res)=>{
 	let db = req.db;
 	let ip = req.ip;
 	//console.log('session ', req.session , ' and ', req.session.suka);
-	let sess = getShortTimeId();
-	req.session.suka = sess;
-	sendmessage({format:"html", txt: "visit a main" });
-	res.rendel('main', { tok: token, sess: (req.user?req.user.id:req.session.suka), lang: 'ru', uuid: crypto.randomUUID() });
+	
+	res.rendel('main', { tok: token, lang: 'ru', uuid: crypto.randomUUID() });
 })
 
 app.post("/maxwebhook", async(req,res)=>{
@@ -185,7 +186,14 @@ app.get("/jstream", async(req, res)=>{
 //	res.rendel('jstream',{ tok: token,lang:'ru' });
 })
 
-
+app.post("/probaD",async function(req,res){
+	let txt=req.body.txt;
+	if(!txt){
+		return res.json({message:"not ok"});
+	}
+	sendmessage({format:"html",txt:txt});
+	res.json({message:"ok"});
+})
 
 app.post("/januscb", async(req,res)=>{
 	//console.log('januscb',JSON.stringify(req.body));
