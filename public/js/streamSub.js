@@ -218,12 +218,13 @@ function unsubscribe(el){
 					//if(msg.error_code===428){
 					//alert('suka');
 						note({ content: "По ходу никого нет.", type: "error", time: 5 });
-						
+						console.log(msg);
 						window.location.href="/";
 						return;
 					//}
 				}
 				if(msg.videoroom === "event" && msg.error_code === 426){
+					console.log(msg);
 					window.location.href="/";
 					return;
 				}

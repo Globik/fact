@@ -5,11 +5,11 @@ const streamsection=function(n){
   <h2>Сейчас в эфире</h2>
   <div class="streams-grid">
 
-    <div data-fake="yes" class="stream-card" style="display:${setDisplay()};">
+    <div data-fake="yes" class="stream-card" style="">
     
       <div class="stream-thumb">
         <span class="live-badge">LIVE</span>
-        <span class="viewers">👁 <b class="fcount">248</b></span>
+        <span class="viewers">👁 <b class="fcount">24</b></span>
         <div class="imgcont"> <img src="/img1/girl1.png"/></div>
       </div>
       <div class="stream-info">
@@ -19,10 +19,10 @@ const streamsection=function(n){
       </div>
     </div>
 
-    <div data-fake="yes" class="stream-card" style="display:${setDisplay()};">
+    <div data-fake="yes" class="stream-card" style="">
       <div class="stream-thumb" >
         <span class="live-badge">LIVE</span>
-        <span class="viewers">👁 <b class="fcount">842</b></span>
+        <span class="viewers">👁 <b class="fcount">84</b></span>
         <div class="imgcont"> <img src="/img1/girl2.png"/></div>
       </div>
       <div class="stream-info">
@@ -32,7 +32,7 @@ const streamsection=function(n){
     </div>
 
 
-    <div class="stream-card" data-fake="yes" style="display:${setDisplay()};">
+    <div class="stream-card" data-fake="yes" style="">
       <div class="stream-thumb">
         <span class="live-badge">LIVE</span>
         <span class="viewers">👁  <b class="fcount">102</b></span>
@@ -44,7 +44,7 @@ const streamsection=function(n){
       </div>
     </div>
 
-    <div class="stream-card" data-fake="yes" style="display:${setDisplay()};">
+    <div class="stream-card" data-fake="yes" style="">
       <div class="stream-thumb">
         <span class="live-badge">LIVE</span>
         <span class="viewers">👁 <b class="fcount">67</b></span>
@@ -56,7 +56,7 @@ const streamsection=function(n){
       </div>
     </div>
 
-    <div class="stream-card" data-fake="yes" style="display:${setDisplay()};">
+    <div class="stream-card" data-fake="yes" style="">
       <div class="stream-thumb">
         <span class="live-badge">LIVE</span>
         <span class="viewers">👁 <b class="fcount">19</b></span>
@@ -68,7 +68,7 @@ const streamsection=function(n){
       </div>
     </div>
 
-    <div class="stream-card" data-fake="yes" style="display:${setDisplay()};">
+    <div class="stream-card" data-fake="yes" style="">
       <div class="stream-thumb">
         <span class="live-badge">LIVE</span>
         <span class="viewers">👁 <b class="fcount">78</b></span>
@@ -82,7 +82,7 @@ const streamsection=function(n){
 
   </div>
 </section>
-${is_dev?'':`
+
 <script>
  const someRand=[${someRand}];
  function setFakeViews(){
@@ -110,21 +110,7 @@ ${is_dev?'':`
 		 }
 	 }
 	 },3000);
-	 setInterval(function(){
-	 let els2=document.querySelectorAll('[data-fake="yes"]');
-	 if(els2.length > 0){
-		 for(let i=0;i<els2.length;i++){
-			 let el=els2[i];
-			 if(el){
-				 if(el.style.display=="none"){
-					 el.style.display="initial";
-				 }else{
-					 el.style.display="none";
-				 }
-			 }
-		 }
-	 }
- },60000);
+	 
  
  }
  
@@ -132,7 +118,6 @@ ${is_dev?'':`
 
 
 </script>
-`}
 `;
 }
 module.exports={streamsection}

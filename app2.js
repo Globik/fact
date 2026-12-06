@@ -485,14 +485,7 @@ function log (text) {
  1000 * 60
  );
   const isdev=(process.env.DEVELOPMENT==="yes"?true:false);
-  const randomVal = [123,143,155];
-  function getRandom(){
-	  if(isdev) return 0;
-	  if(!randomVal) return 1;
-	  let a = randomVal[Math.floor(Math.random() * randomVal.length)];
-	  return a;
-  }
-  
+ 
   
 	function heartbeat() {
   this.isAlive = true;
@@ -512,7 +505,7 @@ var janusonline = new Map();
   const ip = req.socket.remoteAddress;
   
 	 let ni = getJanusCount();
-	if(check_fakes(req.url)) broadcast_janus_fake({ type: "fake", subtype: "januscount", count: Number(ni) + Number(getRandom()) });
+	if(check_fakes(req.url)) broadcast_janus_fake({ type: "fake", subtype: "januscount", count: ni });
   
   const re = /([0-9]{1,3}[\.]){3}[0-9]{1,3}/;
 	if(process.env.DEVELOPMENT == "yes"){
@@ -535,7 +528,7 @@ console.log(e)
 }
   socket.id = obid();
   wsend(socket, { type: 'welcome', socketid: socket.id });
-  broadcasti({ type: 'online', online: Number(wsServer.clients.size) + Number(getRandom()) })
+  broadcasti({ type: 'online', online: wsServer.clients.size })
   if(janusonline.size !=0)broadcast_gesamt({type:"janus", who: [...janusonline ], subtype: "all"});
   
  
@@ -599,13 +592,13 @@ console.log(e)
 	socket.terminate();
 	})
   socket.on('close', (code, reason) => {
-	 // console.log("websocket closed");
+	  console.log("websocket closed");
 	  clearTimeout(this.pingTimeout);
-    broadcasti({ type: 'online', online: Number(wsServer.clients.size) + Number(getRandom()) })
+    broadcasti({ type: 'online', online: wsServer.clients.size })
    janusclose(socket);
    if(check_fakes(socket.burl)){
 	let ni = getJanusCount();
-	broadcast_janus_fake({ type: "fake", subtype: "januscount", count: Number(ni)+Number(getRandom()) });
+	broadcast_janus_fake({ type: "fake", subtype: "januscount", count: ni });
 }
     })
 })
@@ -837,3 +830,61 @@ function broadcast_streamid(obj){
 			wsend(el,obj);
 		}}
 		}
+		
+		
+		
+		
+		async function getProba(target){
+		const ws = new WebSocket("wss://rouletka.ru/ws", {
+  headers: {
+    Origin: "https://rouletka.ru",
+    "User-Agent":
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    Cookie: "rulesAccepted=1"
+  }
+});
+var myClientId;
+var theRoomId;
+ws.on("open", () => {
+  console.log("Connected to rouletka.ru/ws");
+})
+
+ws.onmessage = async (event) => {
+	console.log(event.data);
+	try{
+  const msg = JSON.parse(event.data);
+  console.log("Signaling frame:", msg);
+  const mes={type:"search"};
+  if(msg.type=="connected"){
+	  myClientId=msg.payload.clientId;
+	  ws.send(JSON.stringify(mes));
+	// ws.close();
+  }else if(msg.type=="matched"){
+	  theRoomId=msg.roomId;
+	  //msg.payload.initiator must false;
+ }else if(msg.type=="offer"){
+	 sendtotarget({target: target,type:"proba",subtype:"offer",sdp:msg.payload.sdp,roomId:msg.roomId });
+ }else if(msg.type=="partner_left"){
+	 ws.close();
+ }else if(msg.type == "searching"){
+	// ws.close();
+ }else{
+	  console.log(msg.type);
+  }
+  
+}catch(e){
+	console.log(e);
+}
+};
+
+ws.onerror = (err) => console.error("WebSocket error:", err);
+ws.onclose = (e) => console.warn("WebSocket closed:", e.code, e.reason);
+}
+app.post("/proba", async (req,res)=>{
+	let target=req.body.target;
+	if(target){
+		return res.json({error:true,message:"no target"});
+	}
+	getProba(target);
+	res.json({message:"ok"});
+})

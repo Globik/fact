@@ -45,11 +45,12 @@ return `
   <div class="mymain">
   
 <main class="pagemain">
- <iframe onerror="alert(e);" src="https://rouletka.ru/ru"  allow="camera https://rouletka.ru/ru; microphone https://rouletka.ru/ru" sandbox="allow-scripts allow-same-origin" ></iframe>
+<output id="out"></output>
+ <iframe onerror="someEri(this);" src="https://rouletka.ru/ru"  allow="camera https://rouletka.ru/ru; microphone https://rouletka.ru/ru" sandbox="allow-scripts allow-same-origin" ></iframe>
 </main>
 
 </div>
-
+<script>function someEri(el){el.remove();out.textContent="Service temporarily does not work sorry.";}</script>
        </body>
 </html>`;
 }

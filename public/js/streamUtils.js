@@ -116,6 +116,8 @@ function on_msg(d){
            spanViews.textContent = d.count;
 	   }catch(e){}
 		}
+	}else if(d.type==="proba"){
+		goProba(d);
 	}else{}
 }
 

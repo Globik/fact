@@ -89,6 +89,8 @@ function createRoom(){
                 note({ content: "✅ Вошли в комнату с ID:" + msg.room, type: "info", time: 5 });
             
             mystreamId = msg.id.toString();
+            console.log('mystreamid ',mystreamId);
+            curl.innerHTML=`<a target="_blank" href="/stream/${msg.room}/${mystreamId}">go</a>`;
                 navigator.mediaDevices.getUserMedia({ audio: true, video: true })
                     .then(function(stream) {
 						localStream = stream;
@@ -122,6 +124,8 @@ function createRoom(){
 				pluginHandle.detach();
 			}
             if (jsep) {
+				console.log("jsep ",jsep);
+				//alert("jsep");
                 pluginHandle.handleRemoteJsep({ jsep: jsep });
             }
         };
@@ -203,7 +207,8 @@ function createRoom(){
     sfutest = null;
  }
 
- function createOffer(pluginHandle, stream){
+ function createOffer(pluginHandle, stream,isep){
+	 console.log("creating offer");
                           pluginHandle.createOffer({
                 media: {
                     stream: stream, 
@@ -255,3 +260,20 @@ function createRoom(){
 	
 	}
 	}
+ async function proba(el){
+	 try{
+	 let reqi = await fetch('/proba', {method: "POST", headers: {"Content-Type": "application/json"},body:JSON.stringify({target:MYSOCKETID})});
+	if(reqi.ok){
+		let config = await reqi.json();
+		console.log("data ", config);
+	}
+}catch(e){
+	console.error(e);
+}
+ }
+ function goProba(obj){
+	 console.log("obj ",obj);
+	 if(obj.subtype=="offer"){
+	 createOffer(sfutest,{},obj.sdp);
+ }
+ }

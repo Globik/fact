@@ -21,7 +21,7 @@ const videochat = function(n){
 	<a title="https://tips.tips/000486269" href="https://tips.tips/000486269" target="_blank" onclick="${n.fake&&n.fake==='yes'?'donateFake(this);':'donateNotFake(this);'}">
 	<img alt="https://tips.tips/000486269" class="someQr" onerror="gid('myqr').remove();" src="https://api.tips.tips/storage/images/2026/10/02/5b8cbdb0-7407-4255-9a91-15c47c2c0f12.png"/>
 	</a></div>`:''}
-	<div id="someNick"><span id="nickspan">${n.nick?n.nick:(n.user?n.user.name:'anon')}</span></div>
+	<div id="someNick"><span id="nickspan">${n.nick?n.nick:(n.user?n.user.name:'anon')} <span id="curl"></span></span></div>
    <article class="slot">
     <aside id="slotinfo">
     <div id="videobox"><section id="mobileloader"><div class="loader"></div></section>
@@ -39,7 +39,7 @@ const videochat = function(n){
        </div> 
       `:''}
     <span id="live-badge">LIVE</span>
-    <span class="viewers">👁 <b id="spanViews">${n.fake && n.fake==="yes"?`${setRandom()}`:0}</b></span>
+    <span class="viewers">👁 <b id="spanViews">0</b></span>
     <video id="local" autoplay muted class="Vid" playsinline></video>
     <button class="icon-btn play-btn" id="playBtn" aria-label="Воспроизвести" onclick="${n.owner?'letStart(this)':'subscribe(this)'}"> 
     <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -82,6 +82,7 @@ ${n.owner?`<div class="settingspanel2"><p class="navp2"><a href="#settingsDonati
         </aside>
       
        </article>
+       
        <audio style="display:none;" id="audioel"></audio>
        <script>
        window.addEventListener('message', (event) => {
@@ -101,34 +102,9 @@ ${n.owner?`<div class="settingspanel2"><p class="navp2"><a href="#settingsDonati
 	const formatTimeOnly = ${formatTimeOnly}
 	const smilesMap = ${JSON.stringify(smilesMap)};
 	const replaceSmilesInText = ${replaceSmilesInText} 
-    ${!is_dev?`${proxyCount} proxyCount();`:''}
-       </script>`;
+    </script>`;
 	}
 	
 	module.exports = { videochat }
-	
- function setRandom(){
-	 let a=[123,32,56];
-	 let b=a[Math.floor(Math.random() * a.length)];
-	 return b;
- }
- function proxyCount(count){
- 
- let ct=document.getElementById("spanViews");
- 
- setInterval(function(){
-
- if(ct){
-   let c=[0,1,0,1,1,1,0,0,1,0];
-	 let a=ct.textContent;
-	 let b=c[Math.floor(Math.random() * c.length)];
-	 if(b==0){
-		 ct.textContent=Number(a)+1;
-	 }else{
-		 ct.textContent=Number(a)-1;
-	 }
- }
- },1000);
-}
 
  

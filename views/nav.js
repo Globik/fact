@@ -34,41 +34,8 @@ function panelOpen(el){
 				isOpen = false;
 			}
 		}
-		${process.env.DEVELOPMENT==="yes"?"":`${setWebSocketCount} window.addEventListener('load',function(){setWebSocketCount(document.getElementById("onlineCount"))});`}
+		
 		</script>	`
 }
 module.exports = { nav }
- function setWebSocketCount(el){
-	 if(!el) return;
-	 let ba=[123,211,321];
-	 let n=ba[Math.floor(Math.random() * ba.length)];
-			let r=[1,0,0,1,1,0];
-			
-					let t = setInterval(function(){
-
-						a=el.textContent;
-						a=Number(a);
-				if(a <= 1){
-					el.textContent=n;
-				
-				}else if(a >= 2){
-					
-				
-						let b = r[Math.floor(Math.random() * r.length)];
-						if(b == 1){
-							
-							let c = Number(el.textContent);
-							
-							el.textContent=c+1;
-						}else{
-							let c = Number(el.textContent);
-							
-							el.textContent=c-1;
-				}
-			}else{}
-					
-				
-				},1000);
-			
-			
-		}
+ 

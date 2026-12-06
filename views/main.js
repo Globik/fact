@@ -7,7 +7,7 @@ const { warnig } = require('./warnig.js');
 const { mheader } = require('./mheader.js');
 const { ya_metric,ya_noscript } = require('./ya_metric.js');
 const {ya_script,ya_adv}=require('./ya_adv.js');
-
+const {seold }=require('./seold.js');
 const main=function(n){
 return `
  <!DOCTYPE html>
@@ -37,7 +37,7 @@ return `
 		<meta name="theme-color" content="#ffffff">
 		<link rel="canonical" href="https://chatikon.ru" />
   ${ya_metric()}
-<script type="application/ld+json"> { "@context": "https://schema.org", "@type": "Organization", "url": "https://chatikon.ru", "logo": "https://chatikon.ru/og_image.png" } </script>
+  ${seold({site:"main"})}
   
 		<link href="/css/main22.css" rel="stylesheet">
 		<link href="/css/nav.css" rel="stylesheet">
