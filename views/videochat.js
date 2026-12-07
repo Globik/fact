@@ -1,9 +1,11 @@
 const {esci, formatChatTime, getStrForChat, formatTimeOnly, get_fake_msgs, replaceSmilesInText, smilesMap   } = require('../libs/utils.js');
 const { smiles } = require('./smiles.js');
+const {abuse}=require('./abuse.js');
 const is_dev=(process.env.DEVELOPMENT==="yes"?true:false);
 const videochat = function(n){
 	return `
-	${n.donprog && n.donprog === "yes"?`
+	<!--{n.donprog && n.donprog === "yes" ?-->
+	${n.fake && n.fake=="yes"?`
 	<section id="ifprogress">
 	<iframe 
 	onerror="gid('ifprogress').remove();"
@@ -29,6 +31,7 @@ const videochat = function(n){
     <div id="alertdon-container">
        <iframe id="ex2" 
        onerror="gid('alertdon-container').remove();"
+       onload="console.log(this);"
         frameborder="0" 
     width="1200"
     height="1200"
@@ -40,6 +43,7 @@ const videochat = function(n){
       `:''}
     <span id="live-badge">LIVE</span>
     <span class="viewers">👁 <b id="spanViews">0</b></span>
+    ${n.owner?'':'<span id="claimContainer" onclick="openClaim(this);"><div id="claimBox">!</div></span>'}
     <video id="local" autoplay muted class="Vid" playsinline></video>
     <button class="icon-btn play-btn" id="playBtn" aria-label="Воспроизвести" onclick="${n.owner?'letStart(this)':'subscribe(this)'}"> 
     <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -58,7 +62,7 @@ const videochat = function(n){
        
        <footer id="foot"> 
     ${n.owner?`<button class="panelbtn" id="pbtn" onclick="letStreaming(this);">Start</button>`:`
-    Поддержать донатом&nbsp;<a href="https://tips.tips/000486269" target="_blank" onclick="${n.fake&&n.fake==='yes'?'donateFake(this);':'donateNotFake(this);'}">
+    Поддержать донатом&nbsp;<a class="modern-link" href="https://tips.tips/000486269" target="_blank" onclick="${n.fake&&n.fake==='yes'?'donateFake(this);':'donateNotFake(this);'}">
     https://tips.tips/000486269</a>`}
         </footer> 
         </aside>
@@ -82,7 +86,7 @@ ${n.owner?`<div class="settingspanel2"><p class="navp2"><a href="#settingsDonati
         </aside>
       
        </article>
-       
+       ${abuse(n)}
        <audio style="display:none;" id="audioel"></audio>
        <script>
        window.addEventListener('message', (event) => {

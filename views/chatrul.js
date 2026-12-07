@@ -35,7 +35,7 @@ return `
 		<meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
 		<meta name="theme-color" content="#ffffff">
 		<link rel="canonical" href="https://chatikon.ru" />
-  ${ya_metric()}
+  ${ya_metric(n)}
 <script type="application/ld+json"> { "@context": "https://schema.org", "@type": "Organization", "url": "https://chatikon.ru", "logo": "https://chatikon.ru/og_image.png" } </script>
   
 		<link href="/css/main22.css" rel="stylesheet">

@@ -123,6 +123,53 @@ span.model-header-label {
 .flex {
   display: flex;
 }
+.report-option2{
+	display:flex;
+	justify-content: center;
+  align-items: center;
+}
+.report-option2 #checkPol {
+  display: none;
+}
+
+/* Кастомный квадратик */
+.checkbox-custom2 {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #6c6c7a;
+  border-radius: 4px;
+  margin-right: 12px;
+  margin-top:0.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+/* Состояние при выборе */
+.report-option2 input[type="checkbox"]:checked + .checkbox-custom2 {
+  background-color: #ff4757;
+  border-color: #ff4757;
+}
+
+/* Галочка внутри */
+.report-option2 input[type="checkbox"]:checked + .checkbox-custom2::after {
+  content: "";
+  width: 5px;
+  height: 9px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  margin-bottom: 2px;
+}
+
+.option-text {
+  font-size: 14px;
+  line-height: 1.4;
+  margin-left:2rem;
+}
+
 @media screen and (max-width: 801px) and (orientation: portrait){
 #loginoutput{
 	width:98%;

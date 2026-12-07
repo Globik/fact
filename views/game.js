@@ -6,7 +6,7 @@ const {ya_script,ya_adv}=require('./ya_adv.js');
 	const game = function(n){
 	
 	return ` <!DOCTYPE html>
-<html lang="ru">
+<html lang="${n.ln?n.ln:'ru'}">
   <head>
     <meta charset="utf-8">
     <title>${n.gamename?n.gamename:'Game'}</title>
@@ -19,10 +19,10 @@ const {ya_script,ya_adv}=require('./ya_adv.js');
 		<link href="/css/loader.css" rel="stylesheet">
 	
 		${n.css?set_css(n.css):''}
-		${ya_metric()}
-		${ya_adv()}
+		${ya_metric(n)}
+		${ya_adv(n)}
 		</head><body>
-		${ya_noscript()}
+		${ya_noscript(n)}
 		
 		<div class="cont">
 		<a class="nava" href="/games/">Back</a>
@@ -31,7 +31,7 @@ const {ya_script,ya_adv}=require('./ya_adv.js');
 	</div>
 		
 		${n.scripts?set_scripts(n.scripts):''}
-		${ya_script()}
+		${ya_script(n)}
 		</body></html>`;
 	}
 	module.exports = { game }

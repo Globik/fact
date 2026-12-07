@@ -34,6 +34,14 @@ if(btnlogin)btnlogin.addEventListener('click', register, false);
 if(btnregister)btnregister.addEventListener('click', register, false);
 
 async function register(el){
+	let baba=(el.target.className=="register-button" ?true:false);
+	if(baba){
+		let si=gid("checkPol");
+		if(!si.checked){
+			note({content:"Соглашение требуется",type:"warn",time:5});
+			return;
+		}
+	}
 	el.preventDefault();
 	//el.stopPropagation();
     errormsg.textContent = "";
@@ -52,6 +60,7 @@ let user = {};
 user.name = sname;
 user.password = password.value;
 user.type = "gewohn";
+user.check=(baba?"1":"0");
 
 let uri = (el.target.className=="register-button" ? "/api/register":"/api/auth");
 //alert(uri)

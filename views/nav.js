@@ -15,13 +15,13 @@ const nav = function(n){
     </div>
 
 
-<div id="settingspanel">
-${n.user && n.user.brole=='admin'?'<div class="settingspanel" onclick="toAdminPanel(this);">В админку</div>':''}
-${is_wallet?'<div class="settingspanel"><a href="/wallet"><p class="navp">Криптокошелек</p></a></div>':''}
-<div class="settingspanel"><a href="/rouletka"><p class="navp">Чат-рулетка</p></a></div>
-<div class="settingspanel"><a href="/games"><p class="navp">Игры</p></a></div>
-${n.user?`<div class="settingspanel" onclick="logout(this);">Выйти</div>`:`<div class="settingspanel"><a href="#login" onclick="panelOpen();"><p class="navp">Войти</p></a></div>`}
-</div>
+<ul id="settingspanel">
+${n.user && n.user.brole=='admin'?'<li class="settingspanel" onclick="toAdminPanel(this);"><span class="navp">В админку</span></li>':''}
+${is_wallet?'<li class="settingspanel"><a class="modern-link" href="/wallet"><span class="navp">Криптокошелек</span></a></li>':''}
+<li class="settingspanel"><a class="modern-link" href="/rouletka"><span class="navp">Чат-рулетка</span></a></li>
+<li class="settingspanel"><a class="modern-link" href="/games"><span class="navp">Игры</span></a></li>
+${n.user?`<li class="settingspanel" onclick="logout(this);"><span class="navp">Выйти</span></li>`:`<li class="settingspanel"><a class="modern-link" href="#login" onclick="panelOpen();"><span class="navp">Войти</span></a></li>`}
+</ul>
 </nav><script>
 var isOpen = false;
 function panelOpen(el){

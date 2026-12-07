@@ -12,8 +12,17 @@ const login = function(n){
 
             <label for="name">Пароль</label>
             <input  name="userpassword" type="password" autocomplete="on" placeholder="Введите пароль" id="password" required minlength="2" maxlength="20"/>
-			 <button  class="login-button" id="btnlogin">Войти</button>
-            <button class="register-button" id="btnregister">Зарегистрироваться</button> 
+			 <div><button  class="login-button" name="drin" id="btnlogin">Войти</button></div>
+            <div><button class="register-button" name="reg" id="btnregister">Зарегистрироваться</button> 
+            
+             <label class="report-option2">
+    <input type="checkbox" required id="checkPol" name="checkpol"><span class="checkbox-custom2"></span>
+    <span class="option-text">Я даю согласие на обработку моих персональных данных в соответствии с 
+    <a href="/consent" class="modern-link" target="_blank">Согласием на обработку персональных данных</a> 
+    и <br><a href="/privacy" class="modern-link" target="_blank">Политикой обработки персональных данных</a>, 
+    а также принимаю <a href="/terms" class="modern-link" target="_blank">Пользовательское соглашение</a>.</span>
+  </label>
+            </div>
            </form> </div>
     </output>`;
 }

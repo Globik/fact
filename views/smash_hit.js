@@ -3,7 +3,7 @@ const {ya_script,ya_adv}=require('./ya_adv.js');
 const smash_hit=function(n){
 	return `
 	<!DOCTYPE html>
-<html lang="en">
+<html lang="${n.ln?n.ln:'ru'}">
 <head>
     <meta charset="UTF-8">
     <title>${n.gamename?n.gamename + '- Procedural Viewer - With Crystals':'Game'}</title>
@@ -16,11 +16,11 @@ const smash_hit=function(n){
 		<!-- <link href="/css/login.css" rel="stylesheet"> -->
 		<link href="/css/loader.css" rel="stylesheet">
 	${n.css?set_css(n.css):''}
-	${ya_metric()}
-	${ya_adv()}
+	${ya_metric(n)}
+	${ya_adv(n)}
 </head>
 <body>
-${ya_noscript()}
+${ya_noscript(n)}
 <div id="info">Initializing...</div>
 <canvas class="bt" id="glcanvas"></canvas>
 <button class="bt" id="toggleTexBtn">Toggle Texture Mode</button>
@@ -31,7 +31,7 @@ ${ya_noscript()}
 f2<input id="fuck" type="range" min="0.0" step="1.0" value="1.0" max="20.00" oninput="fu(this);">
 <input id="fuck3" type="range" min="0.0" step="0.01" value="0.01" max="1.00" oninput="fu(this);"> 
 <input id="fuck4" type="range" min="0.0" step="0.01" value="0.01" max="1.00" oninput="fu(this);"> -->
-${n.scripts?set_scripts(n.scripts):''}${ya_script()}</body</html>`;
+${n.scripts?set_scripts(n.scripts):''}${ya_script(n)}</body</html>`;
 }
 module.exports={smash_hit}
 function set_scripts(arr){

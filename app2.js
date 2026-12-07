@@ -5,7 +5,7 @@ const url = require('url');
 // sudo scp .env root@chatikon.ru:fact  unable to get local issuer certificate
 const express = require('express');
 const {ExpressPeerServer} = require('peer');
-
+const cookieParser = require('cookie-parser');
 var WebSocket = require('ws');
 const crypto = require('crypto');
 const passport = require("passport");
@@ -61,7 +61,7 @@ const suka = "./public";
 app.use(express.static(suka));
 if(process.env.DEVELOPMENT !=="yes")app.set('env','production')
 //app.use(cors());
-
+app.use(cookieParser());
 app.use(express.json());
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
@@ -88,10 +88,25 @@ app.use(async(req, res, next)=>{
 	let langstr = (isln&&isln.includes('ru')? 'ru':isln&&isln.includes('zh')?'zh': 'en');
 	//console.log('langstr ',langstr);
   req.app.locals.ln =  langstr;
-  let sess = getShortTimeId();
+  
   if(!req.session.suka){
+	  let sess = getShortTimeId();
 	  req.session.suka = sess;
-  }
+  } 
+  if(!req.cookies.kuk){  
+	res.cookie('kuk', 'no', {
+    maxAge: 365 * 24 * 60 * 60 * 1000, // 1 день в миллисекундах
+     path: '/',
+     sameSite: 'lax',
+    httpOnly: true,
+    secure: (process.env.DEVELOPMENT=="yes"?false:true)
+  });
+    // console.log("kuki ",req.cookies.kuk);
+     
+ }else{
+	// console.log("kuki2 ",req.cookies.kuk);
+ }
+ req.app.locals.kuk=req.cookies.kuk;
 	  req.app.locals.sess = (req.user?req.user.id:req.session.suka);
 		next();
 	})
@@ -194,7 +209,32 @@ app.post("/probaD",async function(req,res){
 	sendmessage({format:"html",txt:txt});
 	res.json({message:"ok"});
 })
-
+app.post("/setBanner",async function(req,res){
+	let txt=req.body.txt;
+	if(!txt){
+		return res.json({message:"not ok"});
+	}
+	console.log("txt ", txt);
+	res.cookie('kuk', txt);
+	sendmessage({format:"html",txt:"cookies set "+txt});
+	res.json({message:"ok"});
+	})
+	app.get("/privacy",async function(req,res){
+		res.rendel("privacy",{});
+	})
+	app.get("/terms",async function(req,res){
+		res.rendel("terms",{});
+	})
+	app.get("/consent",async function(req,res){
+		res.rendel("consent",{});
+	})
+	app.post("/sendAbuse",async function(req,res){
+		let txt=req.body.txt;
+		if(!txt){
+			return res.json({error:true,message:"Выберите причину"});
+		}
+		res.json({message:"ОК, модератор принял вашу жалобу"});
+	});
 app.post("/januscb", async(req,res)=>{
 	//console.log('januscb',JSON.stringify(req.body));
 	try{
@@ -490,7 +530,7 @@ function log (text) {
     ws.ping(noop);
   });
 		},
- 1000 * 60
+ 10000 * 60*3
  );
   const isdev=(process.env.DEVELOPMENT==="yes"?true:false);
  
@@ -600,7 +640,7 @@ console.log(e)
 	socket.terminate();
 	})
   socket.on('close', (code, reason) => {
-	  console.log("websocket closed");
+	 // console.log("websocket closed");
 	  clearTimeout(this.pingTimeout);
     broadcasti({ type: 'online', online: wsServer.clients.size })
    janusclose(socket);

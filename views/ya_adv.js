@@ -1,8 +1,13 @@
 const ya_adv=function(n){
+	const agree=(n.kuk && n.kuk=="yes"?true:false);
+	if(agree){
 	return `<script>window.yaContextCb=window.yaContextCb||[]</script>
     <script src="https://yandex.ru/ads/system/context.js" async></script>`;
+}else{return '';}
 }
 const ya_script=function(n){
+	const agree=(n.kuk && n.kuk=="yes"?true:false);
+	if(agree){
 	return ` <script>
 	 function getFloor(){
 window.yaContextCb.push(()=>{
@@ -65,6 +70,6 @@ window.yaContextCb.push(() => {
     })
 })
 },1000*30);
-</script>`;
+</script>`;}else{return '';}
 }
 module.exports={ya_adv,ya_script}

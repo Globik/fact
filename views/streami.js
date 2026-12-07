@@ -35,15 +35,14 @@ let s= function(n){
 		<link href="/css/loader.css" rel="stylesheet">
 		<link href="/css/videobuttons.css" rel="stylesheet">
 		<link href="/css/donations.css" rel="stylesheet">
-		${ya_metric()}
-		
-	<!--	<script src="https://api.lovense-api.com/basic-sdk/core.min.js"></script> -->
+		<link href="/css/abuse.css" rel="stylesheet">
+		${ya_metric(n)}
 	<script type="text/javascript" src="/js/adapter-latest.js" ></script> 
 	<script src="/js/janus.js"></script>
-	${process.env.DEVELOPMENT=="yes"?'':`${ya_adv()} `}
+	${process.env.DEVELOPMENT=="yes"?'':`${ya_adv(n)} `}
 		</head><body>
 		<div class="mymain">
-		${ya_noscript()}
+		${ya_noscript(n)}
 		${nav(n)}
 		${backBar({back:'/'})}
 		
@@ -68,7 +67,7 @@ let s= function(n){
 		</p>
 		<p>
 		Там же в личном кабинете можно получить и настроить виджет прогресса сбора средств, виджет оповещения о поступлении денег.
-		Ссылки на виджеты можно вставить прямо <a href="/stream/${n.sess?n.sess:'no'}#settingsDonation">здесь</a>, если Вы не ведете стрим через <strong>OBS Studio</strong>. 
+		Ссылки на виджеты можно вставить прямо <a class="modern-link" href="/stream/${n.sess?n.sess:'no'}#settingsDonation">здесь</a>, если Вы не ведете стрим через <strong>OBS Studio</strong>. 
 		</p>
 		</section>
 		</main>
@@ -79,10 +78,10 @@ let s= function(n){
 		<script src="/js/streamUtils.js"></script>
 		${n.owner?`<script src="/js/stream.js"></script>
 		<script src="/js/settingsDonation.js"></script>
-		`:`<script src="/js/streamSub.js"></script>`}
+		`:`<script src="/js/streamSub.js"></script><script src="/js/abuse.js"></script>`}
 		<script src="/js/login4.js"></script>
 		${process.env.DEVELOPMENT=="yes"?'':`
-		${ya_script()}`}
+		${ya_script(n)}`}
 		</body></html>
     `;
 }

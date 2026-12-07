@@ -20,11 +20,11 @@ let wallet=function(n){
 	<link href="/css/myfooter.css" rel="stylesheet">
 	<link href="/css/loader.css" rel="stylesheet">
 		<link href="/css/wallet.css" rel="stylesheet">
-		${ya_metric()}
-		${ya_adv()}
+		${ya_metric(n)}
+		${ya_adv(n)}
 		</head><body>
 		<div class="mymain">
-		${ya_noscript()}
+		${ya_noscript(n)}
 		
 		${nav(n)}
 		${mheader(n)}
@@ -45,7 +45,7 @@ let wallet=function(n){
 		
 		<script src="/js/wallet.js"></script>
 		<script src="/js/login4.js"></script>
-		${ya_script()}
+		${ya_script(n)}
 		</body></html>`;
 }
 module.exports = { wallet }

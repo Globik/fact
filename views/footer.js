@@ -1,9 +1,10 @@
 const is_wallet = false;
+const {kuk}=require('./kuk.js');
 const  footer=function(n){
 	return `<footer id="myfooter">
   © 2026 Chatikon — живые стримы и браузерные игры
   <div class="contacts-wrapper">
-  <a href="/games">Игры</a><a href="/rouletka">Чат-рулетка</a>
+  <a class="modern-link" href="/games">Игры</a><a class="modern-link" href="/rouletka">Чат-рулетка</a>
  ${is_wallet?` <a href="/wallet">Криптокошелек</a>
   <a href="/developers">Разработчикам</a>`:''}
   </div>
@@ -24,6 +25,9 @@ const  footer=function(n){
     @Globik2
   </a>
 </div>
-</footer>`;
+ <div class="contacts-wrapper">
+  <a class="modern-link" href="/privacy" target="_blank">Privacy</a><a class="modern-link" href="/terms" target="_blank">Terms</a><a class="modern-link" href="/consent" target="_blank">О персональных данных</a>
+  </div>
+</footer>${kuk(n)}`;
 }
 module.exports={footer}

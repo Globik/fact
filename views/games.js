@@ -5,10 +5,11 @@ const { footer } = require('./footer.js');
 const { mheader } = require('./mheader.js');
 const { ya_metric,ya_noscript } =require('./ya_metric.js');
 const {ya_script,ya_adv}=require('./ya_adv.js');
+const {backBar}=require('./backBar.js');
 	const games = function(n){
 	
 	return ` <!DOCTYPE html>
-<html lang="ru">
+<html lang="${n.ln?n.ln:'ru'}">
   <head>
     <meta charset="utf-8">
     <title>Games</title>
@@ -23,19 +24,20 @@ const {ya_script,ya_adv}=require('./ya_adv.js');
 		<link href="/css/login.css" rel="stylesheet">
 		<link href="/css/myfooter.css" rel="stylesheet">
 		<link href="/css/loader.css" rel="stylesheet">
-		${ya_metric()}
-		 ${ya_adv()}
+		${ya_metric(n)}
+		 ${ya_adv(n)}
 		<script src="/js/globalik.js"></script>
 		</head><body>
 		<div class="mymain">
-		${ya_noscript()}
+		${ya_noscript(n)}
 		${nav(n)}
 		<!-- ${warnig(n)} -->
 		${mheader(n)}
 		<main class="pagemain">
+		${backBar({})}
 		<section class="article-section">
 		<img src="/img/ball.jpg" />
-		<p><a href="/games/smash_hit">Mediocre smash hit</a>
+		<p><a class="modern-link" href="/games/smash_hit">Mediocre smash hit</a>
 		
 		</p>
 		<p>Легендарная Smash Hit теперь в браузере! Металлические шары, хрупкое стекло, сложные уровни. Стримь своё прохождение и собирай зрителей. Начни играть бесплатно!</p>
@@ -50,7 +52,7 @@ const {ya_script,ya_adv}=require('./ya_adv.js');
 		</div>
 		
 		
-		${ya_script()}
+		${ya_script(n)}
 		</body>
 		
 		</html>`;

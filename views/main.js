@@ -36,7 +36,7 @@ return `
 		<meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
 		<meta name="theme-color" content="#ffffff">
 		<link rel="canonical" href="https://chatikon.ru" />
-  ${ya_metric()}
+  ${ya_metric(n)}
   ${seold({site:"main"})}
   
 		<link href="/css/main22.css" rel="stylesheet">
@@ -45,9 +45,9 @@ return `
 		<link href="/css/login.css" rel="stylesheet">
 		<link href="/css/myfooter.css" rel="stylesheet">
 <script src="/js/globalik.js"></script>
-${ya_adv()}</head><body>
+${ya_adv(n)}</head><body>
   <div class="mymain">
-    ${ya_noscript()}
+    ${ya_noscript(n)}
     <input type="hidden" id="userId" value="${n.user?n.user.id:0}">
     <input type="hidden" id="userName" value="${n.user?n.user.name:'anon'}">
     <input type="hidden" id="Brole" value="${n.user?n.user.brole:'non'}"/>
@@ -64,7 +64,7 @@ ${footer(n)}
 ${login(n)}
 <script src="/js/login4.js"></script>
     <script src="/js/hjanus.js"></script>
-    ${ya_script()}
+    ${ya_script(n)}
        </body>
 </html>`;
 }
