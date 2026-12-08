@@ -1,0 +1,41 @@
+/* Выстраиваем список в горизонтальную линию */
+nav[aria-label="Хлебные крошки"] ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding-left:1rem;
+  padding-top:0.2rem;
+  gap: 8px;
+  font-size: 14px;
+  color:black;
+}
+
+/* Выравниваем каждый пункт */
+nav[aria-label="Хлебные крошки"] li {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Добавляем разделитель "/" перед каждым пунктом, кроме первого */
+nav[aria-label="Хлебные крошки"] li + li::before {
+  content: "/";
+  margin-right: 8px;
+  opacity: 0.5;
+}
+
+/* Стили для ссылок */
+nav[aria-label="Хлебные крошки"] a {
+  text-decoration: none;
+  color: black;
+}
+
+nav[aria-label="Хлебные крошки"] a:hover {
+  text-decoration: underline;
+}
+
+/* Текущая страница (чуть приглушенный цвет) */
+nav[aria-label="Хлебные крошки"] li[aria-current="page"] {
+  opacity: 0.7;
+}

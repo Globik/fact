@@ -1,0 +1,74 @@
+# Chatikon / Чатикон (Chatikon.ru)
+
+> A free browser-based live streaming and entertainment platform featuring real-time WebRTC video streams, random video chat (chat roulette), and WebGL browser games with lag-free instant gameplay broadcasting. / Бесплатная стриминговая и развлекательная онлайн-платформа для живого общения, видеостриминга в реальном времени без задержек (WebRTC), случайных видеознакомств (чат-рулетка) и браузерных игр с функцией моментальной трансляции экрана без тормозов.
+
+## About the Project (English)
+
+**Chatikon** is an all-in-one web platform for interactive leisure and live communication directly in the browser—no downloads, plugins, or third-party software required. Powered by **WebRTC** technology, the service delivers ultra-low-latency video and audio streaming for genuine real-time interaction. The platform is completely free to use.
+
+### Core Features
+
+- **Real-Time Live Streams (WebRTC):** Instant live broadcasts without multi-second buffering delays, allowing streamers and viewers to interact in real time.
+- **Chat Roulette (Random Video Chat):** One-click random video matchmaking to meet new people and chat face-to-face.
+- **Browser Games & Lag-Free Streaming:** Built-in web games powered by WebGL with an integrated broadcasting feature. Users can stream their gameplay live directly from the browser without heavy CPU load or external tools like OBS.
+- **100% Free Access:** Watching streams, going live, using chat roulette, and playing games are completely free.
+
+### Featured Browser Games
+
+- **Smash Hit (WebGL Port):** A faithful browser port of the classic first-person physics-based arcade game originally created by Mediocre. Players travel through futuristic levels, throwing metallic balls to smash blue crystals for extra balls and high scores while shattering glass obstacles blocking their path. Optimized for smooth browser performance and instant live streaming.
+
+### Target Audience & Use Cases
+
+- Creators and viewers looking for a free, zero-setup alternative to traditional live streaming platforms.
+- Users interested in low-latency live communication and random video chat roulette.
+- Casual gamers who want to play and broadcast WebGL games like Smash Hit smoothly on any PC without frame drops.
+
+### Key Links (EN)
+
+- [Home & Live Directory](https://chatikon.ru): Active streams, navigation, and instant broadcast launch.
+- [Chat Roulette](https://chatikon.ru/rouletka): Random 1-on-1 video chat.
+- [Browser Games](https://chatikon.ru/games): Catalog of built-in WebGL games with live streaming support.
+- [Play Smash Hit Online](https://chatikon.ru/games/smash_hit/): Browser-based WebGL version of Smash Hit with one-click streaming.
+
+---
+
+## О проекте (Русский)
+
+**Чатикон** — это многофункциональный веб-сервис для интерактивного досуга и коммуникации прямо в браузере без необходимости скачивать и устанавливать сторонние программы. В основе видеосвязи лежит технология **WebRTC**, которая обеспечивает минимальную задержку и плавную передачу картинки и звука в реальном времени. Платформа полностью бесплатна для пользователей.
+
+### Ключевые возможности и разделы
+
+- **Видеостримы в реальном времени (WebRTC):** Прямые эфиры с мгновенным откликом без многосекундных буферизаций. Зрители и стримеры общаются друг с другом в реальном времени.
+- **Чат-рулетка:** Сервис случайных видеознакомств для быстрого поиска собеседников и общения тет-а-тет в один клик.
+- **Браузерные игры и стриминг без тормозов:** Встроенный каталог игр на современных веб-технологиях (включая WebGL) с возможностью транслировать геймплей в прямой эфир прямо из браузера — без нагрузки на слабый ПК и без настройки стороннего софта вроде OBS.
+- **Бесплатный доступ:** Просмотр эфиров, запуск собственных трансляций, чат-рулетка и игры доступны абсолютно бесплатно.
+
+### Популярные игры на платформе
+
+- **Smash Hit (WebGL-версия):** Браузерный порт культовой аркады с реалистичной физикой разрушений от студии Mediocre. Игроку предстоит проходить уровни от первого лица, бросать металлические шары, разбивать синие кристаллы для пополнения запаса шаров и набора очков, а также крушить хрупкие стеклянные препятствия на пути. Игра работает плавно прямо в окне браузера и отлично подходит для стриминга в прямом эфире.
+
+### Целевая аудитория и сценарии использования
+
+- Пользователи, ищущие бесплатную альтернативу популярным стриминговым площадкам с запуском эфира в один клик из браузера.
+- Любители живого общения без задержек и случайных видеознакомств в формате чат-рулетки.
+- Геймеры и стримеры, желающие играть в браузерные хиты (такие как Smash Hit) и транслировать прохождение без лагов и сложной настройки.
+
+### Основные ссылки (RU)
+
+- [Главная страница и каталог эфиров](https://chatikon.ru): Активные стримы и быстрый запуск трансляции.
+- [Чат-рулетка](https://chatikon.ru/rouletka): Случайный видеочат с собеседниками.
+- [Браузерные игры](https://chatikon.ru/games): Каталог встроенных игр с возможностью стриминга.
+- [Играть в Smash Hit онлайн](https://chatikon.ru/games/smash_hit/): Браузерная WebGL-версия Smash Hit с поддержкой прямых трансляций.
+
+---
+
+## Technical Highlights / Технические особенности
+
+- **Streaming Protocol / Протокол трансляций:** WebRTC (peer-to-peer / low-latency real-time media delivery).
+- **Game Engine & Graphics / Игровой движок и графика:** WebGL (hardware-accelerated 3D browser gaming without installation).
+- **Compatibility / Совместимость:** Runs natively in modern desktop and mobile web browsers (ПК и мобильные устройства).
+
+## Contact & Support / Контакты и поддержка
+
+- **Telegram:** [@Globik2](https://t.me/Globik2)
+- **Email:** chatikon411@gmail.com

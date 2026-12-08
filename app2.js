@@ -936,3 +936,6 @@ app.post("/proba", async (req,res)=>{
 	getProba(target);
 	res.json({message:"ok"});
 })
+app.use((req, res) => {
+  res.status(404).rendel('errnotfound', { message: 'Страница не найдена' });
+});

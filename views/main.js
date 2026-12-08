@@ -15,14 +15,16 @@ return `
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Чатикон — бесплатный стриминг и браузерные игры</title>
-<meta name="description" content="Чатикон — бесплатная стриминговая платформа для отличного досуга. Стримьте с веб-камеры, пойте под гитару, общайтесь или играйте в браузерные игры. Без регистрации, поддержка OBS. Заходите просто весело провести время!">
-<meta name="keywords" content="чатикон, стриминг, бесплатные стримы, стримить без регистрации, браузерные игры, трансляции, obs, общение, досуг, песни под гитару, свободный стриминг">
+<title>Chatikon — стримы и браузерные игры</title>
+<meta name="description" content="Чатикон — бесплатная стриминговая платформа. Каталог игр, живые трансляции, сообщество.">
 
-<meta property="og:title" content="Чатикон — стриминг и игры для души и веселого досуга">
-<meta property="og:description" content="Бесплатная платформа без регистрации. Стримьте с веб-камеры, пойте под гитару, общайтесь или играйте в браузерные игры. Поддержка OBS. Заходите за хорошим настроением!">
 <meta property="og:type" content="website">
-<meta property="og:image" content="//chatikon.ru/og_image.png" >
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Chatikon — стримы и браузерные игры">
+<meta property="og:description" content="Смотри и запускай игры онлайн, смотри стримы на Chatikon.ru">
+ <meta property="og:url" content="https://chatikon.ru/">
+<meta property="og:image" content="https://chatikon.ru/og_image.png" >
+   <meta property="og:site_name" content="Chatikon">
    
     <link rel="icon" href="/favicon.ico">
     <meta name="yandex-verification" content="ce1d7ca1f03c0f9c"/>
@@ -35,7 +37,7 @@ return `
 		<meta name="msapplication-TileColor" content="#ffffff">
 		<meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
 		<meta name="theme-color" content="#ffffff">
-		<link rel="canonical" href="https://chatikon.ru" />
+		<link rel="canonical" href="https://chatikon.ru">
   ${ya_metric(n)}
   ${seold({site:"main"})}
   
@@ -50,7 +52,7 @@ ${ya_adv(n)}</head><body>
     ${ya_noscript(n)}
     <input type="hidden" id="userId" value="${n.user?n.user.id:0}">
     <input type="hidden" id="userName" value="${n.user?n.user.name:'anon'}">
-    <input type="hidden" id="Brole" value="${n.user?n.user.brole:'non'}"/>
+    <input type="hidden" id="Brole" value="${n.user?n.user.brole:'non'}">
    <input type="hidden" id="TOK" value="${n.tok}" />
     <script>const DEVELOPMENT = "${process.env.DEVELOPMENT === "yes"?"yes":"no"}";</script>
  ${nav(n)}

@@ -22,6 +22,7 @@ let s= function(n){
     <meta charset="utf-8">
     <title>Stream</title>
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta name="robots" content="noindex">
     <meta itemprop="description" content="Видеострим на Чатиконе">
    <link rel="icon" href="/favicon.ico">
    <meta name="description" content="Запускай прямые трансляции и собирай свою аудиторию! Бесплатный стриминг в высоком качестве для игр, творчества и общения. Начни эфир прямо сейчас."/>

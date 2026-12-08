@@ -13,6 +13,7 @@ const {ya_script,ya_adv}=require('./ya_adv.js');
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     
     <meta itemprop="description" content="${n.gamename?n.gamename:'Game'}">
+    <link rel="canonical" href="https://chatikon.ru/${n.gamename}">
    <link rel="icon" href="/favicon.ico">
    <script src="/js/globalik.js"></script>
 		<!-- <link href="/css/login.css" rel="stylesheet"> -->

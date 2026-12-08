@@ -34,9 +34,9 @@ return `
 		<meta name="msapplication-TileColor" content="#ffffff">
 		<meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
 		<meta name="theme-color" content="#ffffff">
-		<link rel="canonical" href="https://chatikon.ru" />
+		<link rel="canonical" href="https://chatikon.ru/rouletka">
   ${ya_metric(n)}
-<script type="application/ld+json"> { "@context": "https://schema.org", "@type": "Organization", "url": "https://chatikon.ru", "logo": "https://chatikon.ru/og_image.png" } </script>
+<script type="application/ld+json"> { "@context": "https://schema.org", "@type": "Organization", "url": "https://chatikon.ru/rouletka", "logo": "https://chatikon.ru/og_image.png" } </script>
   
 		<link href="/css/main22.css" rel="stylesheet">
 	    <link href="/css/rulframe.css" rel="stylesheet">

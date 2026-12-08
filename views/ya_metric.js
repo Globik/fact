@@ -1,6 +1,6 @@
 const ya_metric=function(n){
 	const agree=(n.kuk && n.kuk=="yes"?true:false);
-	if(agree){
+	//if(agree){
 	return `
 	<!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -14,14 +14,16 @@ const ya_metric=function(n){
     ym(114761719, 'init', {ssr:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
 </script>
 <!-- <noscript><div><img src="https://mc.yandex.ru/watch/114761719" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
- Yandex.Metrika counter -->`;}else{
-	 return '';
- }
+ Yandex.Metrika counter -->`;
+ //}else{
+//	 return '';
+ //}
 }
 const ya_noscript=function(n){
 	const agree=(n.kuk && n.kuk=="yes"?true:false);
-	if(agree){
+	//if(agree){
 	return `<noscript>У вас яваскрипт отключен.<div><img src="https://mc.yandex.ru/watch/114761719" style="position:absolute; left:-9999px;" alt="" /></div>
-	<strong>We're sorry but chatikon doesn't work properly without JavaScript enabled. Please enable it to continue.</strong></noscript>`;}else{return '';}
+	<strong>We're sorry but chatikon doesn't work properly without JavaScript enabled. Please enable it to continue.</strong></noscript>`;
+	//}else{return '';}
 }
 module.exports={ya_metric,ya_noscript}

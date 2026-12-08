@@ -1157,7 +1157,7 @@ function uploadGeometryToGPU(geoData) {
 // ============================================================================
 let isDragging = false;
 let lastMouseX = 0, lastMouseY = 0;
-
+/*
 canvas.addEventListener('mousedown', e => { isDragging = true; lastMouseX = e.clientX; lastMouseY = e.clientY; });
 window.addEventListener('mouseup', () => isDragging = false);
 window.addEventListener('mousemove', e => {
@@ -1179,7 +1179,7 @@ canvas.addEventListener('wheel', e => {
     camPos[0] += dirX * delta;
     camPos[2] += dirZ * delta;
 }, { passive: false });
-
+*/
 document.getElementById('toggleTexBtn').onclick = () => {
     USE_TEXTURE = !USE_TEXTURE;
 };

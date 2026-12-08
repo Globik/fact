@@ -10,11 +10,17 @@ const map = new Map();
 	});
 	app.get("/games/:name", async (req, res)=>{
 		try{
+			let b=map.has(req.params.name);
+			//console.log("b ", b);
+			if(b){
 		let a = map.get(req.params.name);
 		//sendmessage({format:"html", txt: "Jemand in " + req.params.name });
 		res.rendel(req.params.name, { gamename:req.params.name,scripts:(a?a.scripts:undefined), css:(a?a.css:undefined)});
+	}else{
+		res.rendel("errnotfound",{ message: "Такой игры не существует!"});
+	}
 	}catch(e){
-		res.json({error:true,message:e});
+		res.rendel("errnotfound",{message:e});
 	}
 	})
 	app.get('/ar', async (req,res)=>{
